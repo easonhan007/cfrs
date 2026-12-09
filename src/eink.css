@@ -5,6 +5,7 @@
   --surface: #fff;
   --accent: #000;
   --berry: #000;
+  --list-title-weight: 700;
   color: var(--ink);
   background: var(--surface);
   color-scheme: light;

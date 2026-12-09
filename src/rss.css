@@ -40,6 +40,7 @@
 }
 .rss-source-text strong {
   font-size: 1.25rem;
+  font-weight: var(--list-title-weight);
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
@@ -106,6 +107,7 @@
 .rss-articles h3 {
   margin: 0;
   font-size: 1.25rem;
+  font-weight: var(--list-title-weight);
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
