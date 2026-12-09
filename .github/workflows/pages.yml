@@ -1,5 +1,7 @@
 name: Refresh and deploy
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "17 22 * * *"
     - cron: "17 4,10,16 * * *"
@@ -10,10 +12,12 @@ permissions:
 
 concurrency:
   group: cloudflare-pages-production
+  queue: max
   cancel-in-progress: false
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
@@ -27,7 +31,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Refresh podcasts
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 22 * * *'
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.schedule == '17 22 * * *'
         run: npm run refresh
       - name: Restore published podcast snapshots
         id: restore_episodes
@@ -38,9 +42,31 @@ jobs:
       - run: npm run check && npm run build
       - run: node scripts/manifest.mjs
         id: manifest
+      - name: Check latest main commit
+        id: production_commit
+        if: >-
+          vars.PAGES_RELEASE_ENABLED == 'true' &&
+          steps.manifest.outputs.changed == 'true' &&
+          steps.restore_episodes.outcome != 'failure'
+        shell: bash
+        run: |
+          main_ref=$(git ls-remote --exit-code origin refs/heads/main)
+          read -r main_sha _ <<< "$main_ref"
+          if [[ "$main_sha" == "$GITHUB_SHA" ]]; then
+            echo 'current=true' >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipping production deploy for $GITHUB_SHA because main is now at $main_sha."
+            echo 'current=false' >> "$GITHUB_OUTPUT"
+          fi
       - name: Deploy production
-        if: vars.PAGES_RELEASE_ENABLED == 'true' && steps.manifest.outputs.changed == 'true' && steps.restore_episodes.outcome != 'failure'
+        if: steps.production_commit.outputs.current == 'true'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: npx --no-install wrangler pages deploy dist --project-name "$PAGES_PROJECT" --branch main
+        run: |
+          : "${PAGES_PROJECT:?Set the PAGES_PROJECT repository variable}"
+          : "${PAGES_URL:?Set the PAGES_URL repository variable to the production URL}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Set the CLOUDFLARE_ACCOUNT_ID repository variable}"
+          : "${CLOUDFLARE_API_TOKEN:?Set the CLOUDFLARE_API_TOKEN repository secret}"
+          npx --no-install wrangler pages deploy dist --project-name "$PAGES_PROJECT" --branch main \
+            --commit-hash "$GITHUB_SHA"
