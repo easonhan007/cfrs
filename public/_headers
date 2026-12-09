@@ -1,0 +1,18 @@
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/episodes/*
+  Cache-Control: public, max-age=300, must-revalidate
+
+/catalog.json
+  Cache-Control: public, max-age=300, must-revalidate
+
+/vendor/config.json
+  Cache-Control: no-cache
+
+/build-manifest.json
+  Cache-Control: no-store
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

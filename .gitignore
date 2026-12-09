@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.wrangler/
+public/vendor/
+.DS_Store
+public/catalog.json

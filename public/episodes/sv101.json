@@ -1,0 +1,222 @@
+[
+  {
+    "id": "13da691f4b05dc85559e",
+    "title": "E264｜密码破译、模型成精、操控人类，聊聊AI安全与人机共存的未来",
+    "published": "2026-12-07T23:00:00.000Z",
+    "seconds": 6019,
+    "audio": {
+      "url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/0990e8ed-4754-4506-924b-3008364eeddf.mp3",
+      "format": "mp3"
+    },
+    "website": "https://sv101.fireside.fm/278"
+  },
+  {
+    "id": "50d5d8bcfea6dd203f61",
+    "title": "E263｜数据成为AI投资新焦点：数据库如何被Agent重做｜对话OceanBase CTO 杨传辉",
+    "published": "2026-12-01T23:00:00.000Z",
+    "seconds": 3338,
+    "audio": {
+      "url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/d7fb0d26-b036-4b72-89db-cbe5babc3e57.mp3",
+      "format": "mp3"
+    },
+    "website": "https://sv101.fireside.fm/277"
+  },
+  {
+    "id": "5baa0e1eccb2738eb5e2",
+    "title": "E262｜Claude证明黎曼猜想背后：AI数学、Lean验证、与数学研究之美",
+    "published": "2026-11-29T23:00:00.000Z",
+    "seconds": 6532,
+    "audio": {
+      "url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/9bea3e0f-8ae1-4832-a35a-cf4fd14608e1.mp3",
+      "format": "mp3"
+    },
+    "website": "https://sv101.fireside.fm/276"
+  },
+  {
+    "id": "e9cab7d06e77cc13d4f6",
+    "title": "E261｜表演有效、组团出海，韩国美妆如何抢占美国市场？",
+    "published": "2026-11-26T23:00:00.000Z",
+    "seconds": 5422,
+    "audio": {
+      "url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/9753c5f7-03dd-4cfa-8d4a-40531f7c4b79.mp3",
+      "format": "mp3"
+    },
+    "website": "https://sv101.fireside.fm/275"
+  },
+  {
+    "id": "ef6cd715a83d562b3895",
+    "title": "E260｜黄仁勋归来之际，深聊英伟达、CoreWeave和算力信用市场",
+    "published": "2026-11-24T23:30:00.000Z",
+    "seconds": 5184,
+    "audio": {
+      "url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/34b5fd41-4431-485c-98e6-c8a7008b2d62.mp3",
+      "format": "mp3"
+    },
+    "website": "https://sv101.fireside.fm/274"
+  },
+  {
+    "id": "c45c4d2ee57065682bfe",
+    "title": "E259｜机械神教与反人性策略：华尔街量化巨头的AI之路",
+    "published": "2026-11-22T23:00:00.000Z",
+    "seconds": 9043,
+    "audio": {
+      "url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/bc105fa7-23de-4c70-a338-6d70daf9aed1.mp3",
+      "format": "mp3"
+    },
+    "website": "https://sv101.fireside.fm/273"
+  },
+  {
+    "id": "36d8778953917dd56ee2",
+    "title": "E258｜聊聊硅谷创业“修道院”HF0与OpenRouter早期故事",
+    "published": "2026-11-09T23:00:00.000Z",
+    "seconds": 3259,
+    "audio": {
+      "url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/f6618818-b288-4798-bab8-d60d77c70aff.mp3",
+      "format": "mp3"
+    },
+    "website": "https://sv101.fireside.fm/272"
+  },
+  {
+    "id": "12dec8e829ec3817e23d",
+    "title": "E257｜对话Vitalik：AI安全背后的哲学思想，有效利他主义如何影响硅谷？",
+    "published": "2026-10-28T23:00:00.000Z",
+    "seconds": 6754,
+    "audio": {
+      "url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/7a1e61d3-f02c-498b-ac84-cf68f59b4ca9.mp3",
+      "format": "mp3"
+    },
+    "website": "https://sv101.fireside.fm/271"
+  },
+  {
+    "id": "0ff2f1624cc98896c470",
+    "title": "E256｜Agent、机器人与制药，谁先被GPT-6 Astra改写？",
+    "published": "2026-10-19T23:00:00.000Z",
+    "seconds": 4780,
+    "audio": {
+      "url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/9e6e1db1-f30b-492d-8a09-d8756b9df700.mp3",
+      "format": "mp3"
+    },
+    "website": "https://sv101.fireside.fm/270"
+  },
+  {
+    "id": "85bd31128ae1c16b0eb5",
+    "title": "E255｜模型越来越强，为什么用户没感觉？再访阿里国际站总裁张阔",
+    "published": "2026-10-08T23:00:00.000Z",
+    "seconds": 2773,
+    "audio": {
+      "url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/8fa0b58e-8359-4609-8e84-30c9a632df50.mp3",
+      "format": "mp3"
+    },
+    "website": "https://sv101.fireside.fm/269"
+  },
+  {
+    "id": "fa35f5bc70795f5c9a6f",
+    "title": "E254｜超级厄尔尼诺来了，我们的日常所需真会因它涨价吗？",
+    "published": "2026-09-29T23:00:00.000Z",
+    "seconds": 3723,
+    "audio": {
+      "url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/0b644f51-461c-4ddb-b707-d2a39b9a7d80.mp3",
+      "format": "mp3"
+    },
+    "website": "https://sv101.fireside.fm/268"
+  },
+  {
+    "id": "6cc52c3259da2bc54bd2",
+    "title": "E253｜谁在给大模型出题、卖题、判卷？聊聊AI数据行业的野蛮生长",
+    "published": "2026-09-28T02:30:00.000Z",
+    "seconds": 3484,
+    "audio": {
+      "url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/0a1dd0c4-a1f7-4f7c-b334-bd807ca72a5d.mp3",
+      "format": "mp3"
+    },
+    "website": "https://sv101.fireside.fm/267"
+  },
+  {
+    "id": "004335db24242bed3aae",
+    "title": "E252｜硅谷睡眠外挂：富人的玩具，还是预防医疗的入口？｜对话Eight Sleep创始人",
+    "published": "2026-09-24T00:00:00.000Z",
+    "seconds": 3272,
+    "audio": {
+      "url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/833a6b89-e6a1-4d61-a3b3-46f4d664894e.mp3",
+      "format": "mp3"
+    },
+    "website": "https://sv101.fireside.fm/266"
+  },
+  {
+    "id": "41f6b8c16dae72ae24be",
+    "title": "外滩大会线下圆桌｜敢把钱包交给AI吗？聊聊Agent交易爆发前夜的信任基建",
+    "published": "2026-09-18T00:00:00.000Z",
+    "seconds": 2143,
+    "audio": {
+      "url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/78ec2d74-0ad7-4c6f-9764-728eec0e6e87.mp3",
+      "format": "mp3"
+    },
+    "website": "https://sv101.fireside.fm/265"
+  },
+  {
+    "id": "19d5427623bc9f26688d",
+    "title": "E251｜推理芯片之战：聊聊Groq、Cerebras与OpenAI三大路径与Bill Dally的设计哲学",
+    "published": "2026-09-16T00:00:00.000Z",
+    "seconds": 5492,
+    "audio": {
+      "url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/786d63c4-d46c-4ff3-80f8-fc895b2a57f0.mp3",
+      "format": "mp3"
+    },
+    "website": "https://sv101.fireside.fm/264"
+  },
+  {
+    "id": "6a80d733c3e5cdbf7be6",
+    "title": "E250｜mRNA的第二战场：对话英博，拆解Moderna人类首个肿瘤疫苗三期突破",
+    "published": "2026-08-28T00:45:00.000Z",
+    "seconds": 4610,
+    "audio": {
+      "url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/73a69583-98ee-43d6-a892-3e7c93012dd9.mp3",
+      "format": "mp3"
+    },
+    "website": "https://sv101.fireside.fm/263"
+  },
+  {
+    "id": "5556d45b11a8b1c5fba2",
+    "title": "E249｜Token经济转点：OpenClaw、Hermes到本地自研的Agent进化之路",
+    "published": "2026-08-20T00:00:00.000Z",
+    "seconds": 5222,
+    "audio": {
+      "url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/6242033d-a14a-44e3-a622-cbfc7d3c3817.mp3",
+      "format": "mp3"
+    },
+    "website": "https://sv101.fireside.fm/262"
+  },
+  {
+    "id": "016b8d129e58aa7c3af7",
+    "title": "E248｜一个“催发货”AI要跑通260步，和阿里瓴羊朋新宇聊聊中国式FDE",
+    "published": "2026-08-11T01:45:00.000Z",
+    "seconds": 3834,
+    "audio": {
+      "url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/9e923c4c-1c87-499b-90a4-9a21cc83e4b1.mp3",
+      "format": "mp3"
+    },
+    "website": "https://sv101.fireside.fm/261"
+  },
+  {
+    "id": "94b321b2d90455e5fb5e",
+    "title": "E247｜对话盛颖：xAI，Infra的浪漫，SGLang，开源，平权与“甄嬛传”",
+    "published": "2026-08-05T04:30:00.000Z",
+    "seconds": 6386,
+    "audio": {
+      "url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/6c9d13b1-ac9a-4a7a-a35b-99bfb8374668.mp3",
+      "format": "mp3"
+    },
+    "website": "https://sv101.fireside.fm/260"
+  },
+  {
+    "id": "de101ebc556e220ed4c7",
+    "title": "E246｜何谓蒸馏？聊聊硅谷如何看中国开放模型逼近前沿",
+    "published": "2026-08-01T00:00:00.000Z",
+    "seconds": 4032,
+    "audio": {
+      "url": "https://aphid.fireside.fm/d/1437767933/f0f20376-8faf-4940-b920-84af6c734e2d/5fd236d7-9a72-4b15-9e84-e83ceadd1b41.mp3",
+      "format": "mp3"
+    },
+    "website": "https://sv101.fireside.fm/259"
+  }
+]

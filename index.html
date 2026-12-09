@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f4ed" />
+    <meta name="description" content="收听中英文播客和网络电台，发现喜剧、知识、古典、爵士和流行音乐。" />
+    <link rel="icon" href="/favicon.png?v=cfrs" type="image/png" />
+    <title>CFRS · 播客与电台</title>
+    <script>
+      try {
+        if (localStorage.getItem('cfrs-theme') === 'eink') {
+          document.documentElement.dataset.theme = 'eink';
+          document.querySelector('meta[name="theme-color"]').content = '#fff';
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到节目列表</a>
+    <header class="header">
+      <div class="shell masthead">
+        <button class="brand" aria-label="CFRS 首页" data-action="home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span>CFRS</span>
+        </button>
+        <div class="header-actions">
+          <button class="theme-toggle" data-action="theme" aria-pressed="false">墨水屏</button>
+          <button class="saved" data-action="saved" aria-pressed="false"><span id="saved-icon" aria-hidden="true">♡</span> 收藏<span id="saved-count"></span></button>
+        </div>
+      </div>
+    </header>
+    <main class="shell" id="main" tabindex="-1">
+      <nav class="tabs" aria-label="收听类型">
+        <button data-action="tab" data-value="podcast" aria-pressed="true">播客</button>
+        <button data-action="tab" data-value="radio" aria-pressed="false">电台</button>
+      </nav>
+      <div id="view"><p class="loading" role="status">正在加载节目清单…</p></div>
+    </main>
+    <section id="player" class="player" aria-label="当前播放器" hidden></section>
+    <div id="audio-host" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

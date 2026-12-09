@@ -1,0 +1,210 @@
+:root[data-theme="eink"] {
+  --ink: #000;
+  --muted: #595959;
+  --border: #595959;
+  --surface: #fff;
+  --accent: #000;
+  --berry: #000;
+  color: var(--ink);
+  background: var(--surface);
+  color-scheme: light;
+  scrollbar-color: var(--muted) var(--surface);
+  accent-color: var(--ink);
+}
+
+[data-theme="eink"] ::selection {
+  color: var(--surface);
+  background: var(--ink);
+}
+
+[data-theme="eink"] :focus-visible,
+[data-theme="eink"] :is(.search, .language):focus-within {
+  outline-color: var(--ink);
+}
+
+[data-theme="eink"] :is(.header, .detail-hero, .player) {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+[data-theme="eink"] :is(.brand-mark, .cover, .record, .orbit, .hero-label i, .hero-headline, .hero p) {
+  display: none;
+}
+
+[data-theme="eink"] .tabs button {
+  padding-inline: 10px;
+  border-radius: 4px;
+}
+
+[data-theme="eink"] .tabs button[aria-pressed="true"]::after {
+  display: none;
+}
+
+[data-theme="eink"] :is(.theme-toggle, .saved[aria-pressed="true"], .tabs button[aria-pressed="true"], .chip[aria-pressed="true"], .hero-cta, .player-control.main-control) {
+  color: var(--surface);
+  background: var(--ink);
+}
+
+[data-theme="eink"] :is(.saved, .chip, .show-main, .episode-row, .icon-button, .player-control.secondary, .player-control.close-player):hover {
+  background: var(--surface);
+  outline: 1px solid var(--ink);
+  outline-offset: -1px;
+}
+
+[data-theme="eink"] :is(.saved[aria-pressed="true"], .chip[aria-pressed="true"]):hover {
+  background: var(--ink);
+}
+
+[data-theme="eink"] :is(.saved, .chip, .show-main, .episode-row, .icon-button, .player-control):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+[data-theme="eink"] :is(.row-arrow, .icon-button, .site-link, .player-error a, .player-control.close-player) {
+  color: var(--ink);
+}
+
+[data-theme="eink"] .icon-button[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+[data-theme="eink"] .hero {
+  display: block;
+  min-height: 0;
+  padding: 8px 0 12px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+[data-theme="eink"] .hero-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  max-width: none;
+}
+
+[data-theme="eink"] .hero-label {
+  color: var(--muted);
+  letter-spacing: normal;
+}
+
+[data-theme="eink"] .hero h1 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: normal;
+}
+
+[data-theme="eink"] .hero-show-title {
+  display: inline;
+}
+
+[data-theme="eink"] .hero-cta {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  margin-top: 0;
+  border-radius: 4px;
+}
+
+[data-theme="eink"] .catalog {
+  margin-top: 22px;
+}
+
+[data-theme="eink"] .search input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+[data-theme="eink"] .search input::-webkit-search-cancel-button {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--ink);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 4 8 8m0-8-8 8' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+[data-theme="eink"] .language {
+  position: relative;
+}
+
+[data-theme="eink"] .language select {
+  appearance: none;
+  color: var(--ink);
+  padding-inline-end: 25px;
+}
+
+[data-theme="eink"] .language::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 11px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border: solid var(--ink);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+[data-theme="eink"] .show-row {
+  min-height: 62px;
+}
+
+[data-theme="eink"] .detail-hero {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+}
+
+[data-theme="eink"] .episode-play {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--ink);
+}
+
+[data-theme="eink"] .player {
+  border-top: 1px solid var(--ink);
+  box-shadow: none;
+}
+
+[data-theme="eink"] :is(.player-info span, .timebar) {
+  color: var(--muted);
+}
+
+[data-theme="eink"] .timebar input {
+  appearance: none;
+  color: var(--ink);
+  background: transparent;
+  opacity: 1;
+}
+
+[data-theme="eink"] .timebar input::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--muted);
+}
+
+[data-theme="eink"] .timebar input::-moz-range-track {
+  height: 2px;
+  background: var(--muted);
+}
+
+[data-theme="eink"] .timebar input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  border: 1px solid var(--surface);
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+[data-theme="eink"] .timebar input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--surface);
+  border-radius: 50%;
+  background: var(--ink);
+}

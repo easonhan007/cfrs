@@ -1,0 +1,1159 @@
+[
+  {
+    "id": "jokes-aside",
+    "name": "不开玩笑 Jokes Aside",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "comedy",
+    "website": "https://podcasts.apple.com/cn/podcast/%E4%B8%8D%E5%BC%80%E7%8E%A9%E7%AC%91-jokes-aside/id1592646595",
+    "rss": "https://proxy.wavpub.com/jokes-aside.xml"
+  },
+  {
+    "id": "wuliaozhai",
+    "name": "无聊斋",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "comedy",
+    "website": "https://podcasts.apple.com/cn/podcast/%E6%97%A0%E8%81%8A%E6%96%8B/id1433530822",
+    "rss": "https://www.ximalaya.com/album/14302859.xml"
+  },
+  {
+    "id": "xiexing",
+    "name": "谐星聊天会",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "comedy",
+    "website": "https://podcasts.apple.com/cn/podcast/%E8%B0%90%E6%98%9F%E8%81%8A%E5%A4%A9%E4%BC%9A/id1488080680",
+    "rss": "https://feeds.danlirencomedy.com/xxlth.xml"
+  },
+  {
+    "id": "sanyan",
+    "name": "三言两语｜脱口秀演员闲谈录",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "comedy",
+    "website": "https://podcasts.apple.com/cn/podcast/%E4%B8%89%E8%A8%80%E4%B8%A4%E8%AF%AD-%E8%84%B1%E5%8F%A3%E7%A7%80%E6%BC%94%E5%91%98%E9%97%B2%E8%B0%88%E5%BD%95/id1589571397",
+    "rss": "https://www.ximalaya.com/album/51231816.xml"
+  },
+  {
+    "id": "xifan",
+    "name": "喜番调频",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "comedy",
+    "website": "https://podcasts.apple.com/cn/podcast/%E5%96%9C%E7%95%AA%E8%B0%83%E9%A2%91-%E7%AC%91%E4%B8%AA%E4%B8%8D%E5%81%9C/id1577079217",
+    "rss": "https://www.ximalaya.com/album/51247350.xml"
+  },
+  {
+    "id": "feihua",
+    "name": "肥话连篇",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "comedy",
+    "website": "https://podcasts.apple.com/cn/podcast/%E8%82%A5%E8%AF%9D%E8%BF%9E%E7%AF%87/id1603580035",
+    "rss": "https://www.ximalaya.com/album/56109512.xml"
+  },
+  {
+    "id": "left-right",
+    "name": "忽左忽右",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "knowledge",
+    "website": "https://podcasts.apple.com/cn/podcast/%E5%BF%BD%E5%B7%A6%E5%BF%BD%E5%8F%B3/id1493503146",
+    "rss": "https://feed.xyzfm.space/cv4bkgpuglwp",
+    "rssAlternates": [
+      "https://justpodmedia.com/rss/left-right.xml",
+      "https://www.ximalaya.com/album/12817863.xml"
+    ]
+  },
+  {
+    "id": "culture-limited",
+    "name": "文化有限",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "knowledge",
+    "website": "https://podcasts.apple.com/cn/podcast/%E6%96%87%E5%8C%96%E6%9C%89%E9%99%90/id1482731836",
+    "rss": "https://s1.proxy.wavpub.com/weknownothing.xml"
+  },
+  {
+    "id": "half-latte",
+    "name": "半拿铁",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "knowledge",
+    "website": "https://podcasts.apple.com/cn/podcast/%E5%8D%8A%E6%8B%BF%E9%93%81-%E5%95%86%E4%B8%9A%E6%B2%89%E6%B5%AE%E5%BD%95/id1615939013",
+    "rss": "https://proxy.wavpub.com/caffebreve.xml"
+  },
+  {
+    "id": "gaoqian",
+    "name": "搞钱女孩",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "knowledge",
+    "website": "https://podcasts.apple.com/cn/podcast/%E6%90%9E%E9%92%B1%E5%A5%B3%E5%AD%A9/id1676099257",
+    "rss": "https://www.ximalaya.com/album/74797134.xml"
+  },
+  {
+    "id": "sv101",
+    "name": "硅谷101",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "knowledge",
+    "website": "https://podcasts.apple.com/cn/podcast/%E7%A1%85%E8%B0%B7101/id1498541229",
+    "rss": "https://feeds.fireside.fm/sv101/rss"
+  },
+  {
+    "id": "zongheng",
+    "name": "纵横四海",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "knowledge",
+    "website": "https://podcasts.apple.com/cn/podcast/%E7%BA%B5%E6%A8%AA%E5%9B%9B%E6%B5%B7/id1671490972",
+    "rss": "https://www.ximalaya.com/album/67531569.xml"
+  },
+  {
+    "id": "east-asia",
+    "name": "东亚观察局",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "knowledge",
+    "website": "https://podcasts.apple.com/cn/podcast/%E4%B8%9C%E4%BA%9A%E8%A7%82%E5%AF%9F%E5%B1%80/id1508293790",
+    "rss": "https://feed.xyzfm.space/eye-on-east-asia",
+    "rssAlternates": [
+      "https://www.ximalaya.com/album/37399737.xml"
+    ]
+  },
+  {
+    "id": "bowuzhi",
+    "name": "博物志",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "knowledge",
+    "website": "https://bowuzhi.typlog.io/",
+    "rss": "https://bowuzhi.typlog.io/feed/audio.xml"
+  },
+  {
+    "id": "science-stories",
+    "name": "科学有故事",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "knowledge",
+    "website": "https://podcasts.apple.com/cn/podcast/%E6%B1%AA%E8%AF%98-%E7%A7%91%E5%AD%A6%E6%9C%89%E6%95%85%E4%BA%8B-%E4%B8%BB%E6%89%93/id1163969355",
+    "rss": "https://www.ximalaya.com/album/4156778.xml"
+  },
+  {
+    "id": "whats-next",
+    "name": "What’s Next｜科技早知道",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "knowledge",
+    "website": "https://www.shengfm.cn/podcastslist/whats-nextgun-ke-ji-zao-zhi-dao/",
+    "rss": "https://feeds.fireside.fm/guiguzaozhidao/rss"
+  },
+  {
+    "id": "talk-arts",
+    "name": "展开讲讲",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "stories",
+    "website": "https://podcasts.apple.com/cn/podcast/%E5%B1%95%E5%BC%80%E8%AE%B2%E8%AE%B2/id1470561691",
+    "rss": "https://www.ximalaya.com/album/24672021.xml"
+  },
+  {
+    "id": "sd-espresso",
+    "name": "声动早咖啡",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "news",
+    "website": "https://www.shengfm.cn/podcastslist/sheng-dong-zao-ka-pei/",
+    "rss": "https://www.ximalaya.com/album/51076156.xml"
+  },
+  {
+    "id": "stovol",
+    "name": "随机波动",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "stories",
+    "website": "https://stovol.club/",
+    "rss": "https://feeds.fireside.fm/stovol/rss"
+  },
+  {
+    "id": "business-yimag",
+    "name": "商业就是这样",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "news",
+    "website": "https://podcasts.apple.com/cn/podcast/%E5%95%86%E4%B8%9A%E5%B0%B1%E6%98%AF%E8%BF%99%E6%A0%B7/id1552904790",
+    "rss": "https://www.ximalaya.com/album/46587439.xml"
+  },
+  {
+    "id": "ritan",
+    "name": "日谈公园",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "stories",
+    "website": "https://www.ritanbbpark.com/",
+    "rss": "https://www.ximalaya.com/album/5574153.xml"
+  },
+  {
+    "id": "storyfm",
+    "name": "故事FM",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "stories",
+    "website": "https://storyfm.cn/",
+    "rss": "https://feeds.storyfm.cn/storyfm.xml"
+  },
+  {
+    "id": "etw",
+    "name": "声东击西",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "news",
+    "website": "https://etw.fm/",
+    "rss": "https://feeds.fireside.fm/shengdongjixi/rss"
+  },
+  {
+    "id": "earth-travel",
+    "name": "地球真好玩",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "stories",
+    "website": "https://podcasts.apple.com/cn/podcast/%E5%9C%B0%E7%90%83%E7%9C%9F%E5%A5%BD%E7%8E%A9/id1693139174",
+    "rss": "https://feeds.ritanbbpark.com/rtgy-dqzhw.xml"
+  },
+  {
+    "id": "storyhunting",
+    "name": "天才捕手FM",
+    "kind": "podcast",
+    "language": "zh",
+    "genre": "stories",
+    "website": "https://podcasts.apple.com/cn/podcast/%E5%A4%A9%E6%89%8D%E6%8D%95%E6%89%8Bfm-%E6%9C%80%E5%B8%A6%E5%8A%B2%E7%9A%84%E8%81%8C%E4%B8%9A%E6%95%85%E4%BA%8B/id1503858543",
+    "rss": "https://s1.proxy.wavpub.com/storyhunting.xml"
+  },
+  {
+    "id": "the-daily",
+    "name": "The Daily",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "news",
+    "website": "https://www.nytimes.com/column/the-daily",
+    "rss": "https://feeds.simplecast.com/Sl5CSM3S"
+  },
+  {
+    "id": "up-first",
+    "name": "Up First",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "news",
+    "website": "https://www.npr.org/podcasts/510318/up-first",
+    "rss": "https://feeds.npr.org/510318/podcast.xml"
+  },
+  {
+    "id": "american-life",
+    "name": "This American Life",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "stories",
+    "website": "https://www.thisamericanlife.org/podcast",
+    "rss": "https://www.thisamericanlife.org/podcast/rss.xml"
+  },
+  {
+    "id": "stuff-you-should-know",
+    "name": "Stuff You Should Know",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "knowledge",
+    "website": "https://podcasts.apple.com/us/podcast/stuff-you-should-know/id278981407",
+    "rss": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/a91018a4-ea4f-4130-bf55-ae270180c327/44710ecc-10bb-48d1-93c7-ae270180c33e/podcast.rss"
+  },
+  {
+    "id": "rest-is-history",
+    "name": "The Rest Is History",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "knowledge",
+    "website": "https://podcasts.apple.com/us/podcast/the-rest-is-history/id1537788786",
+    "rss": "https://feeds.megaphone.fm/GLT4787413333"
+  },
+  {
+    "id": "mel-robbins",
+    "name": "The Mel Robbins Podcast",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "knowledge",
+    "website": "https://podcasts.apple.com/us/podcast/the-mel-robbins-podcast/id1646101002",
+    "rss": "https://feeds.simplecast.com/UCwaTX1J"
+  },
+  {
+    "id": "planet-money",
+    "name": "Planet Money",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "knowledge",
+    "website": "https://www.npr.org/sections/money/",
+    "rss": "https://feeds.npr.org/510289/podcast.xml"
+  },
+  {
+    "id": "ninety-nine",
+    "name": "99% Invisible",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "knowledge",
+    "website": "https://podcasts.apple.com/us/podcast/99-invisible/id394775318",
+    "rss": "https://feeds.simplecast.com/BqbsxVfO"
+  },
+  {
+    "id": "ted-daily",
+    "name": "TED Talks Daily",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "knowledge",
+    "website": "https://podcasts.apple.com/us/podcast/ted-talks-daily/id160904630",
+    "rss": "https://feeds.acast.com/public/shows/67587e77c705e441797aff96"
+  },
+  {
+    "id": "huberman",
+    "name": "Huberman Lab",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "knowledge",
+    "website": "https://podcasts.apple.com/us/podcast/huberman-lab/id1545953110",
+    "rss": "https://feeds.megaphone.fm/hubermanlab"
+  },
+  {
+    "id": "all-ears",
+    "name": "All Ears English",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "knowledge",
+    "website": "https://podcasts.apple.com/us/podcast/all-ears-english-podcast/id751574016",
+    "rss": "https://feeds.megaphone.fm/allearsenglish"
+  },
+  {
+    "id": "six-minute",
+    "name": "6 Minute English",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "knowledge",
+    "website": "https://podcasts.apple.com/us/podcast/6-minute-english/id262026947",
+    "rss": "https://podcasts.files.bbci.co.uk/p02pc9tn.rss"
+  },
+  {
+    "id": "radiolab",
+    "name": "Radiolab",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "knowledge",
+    "website": "https://radiolab.org/",
+    "rss": "https://feeds.simplecast.com/EmVW7VGp"
+  },
+  {
+    "id": "hidden-brain",
+    "name": "Hidden Brain",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "knowledge",
+    "website": "https://podcasts.apple.com/us/podcast/hidden-brain/id1028908750",
+    "rss": "https://feeds.simplecast.com/kwWc0lhf"
+  },
+  {
+    "id": "freakonomics",
+    "name": "Freakonomics Radio",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "knowledge",
+    "website": "https://freakonomics.com/series/freakonomics-radio/",
+    "rss": "https://feeds.simplecast.com/Y8lFbOT4"
+  },
+  {
+    "id": "acquired",
+    "name": "Acquired",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "knowledge",
+    "website": "https://www.acquired.fm/",
+    "rss": "https://feeds.transistor.fm/acquired"
+  },
+  {
+    "id": "search-engine",
+    "name": "Search Engine",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "stories",
+    "website": "https://podcasts.apple.com/us/podcast/search-engine/id1614253637",
+    "rss": "https://rss.amperwave.net/v2/feed/audacynetwork/search-engine"
+  },
+  {
+    "id": "ezra-klein",
+    "name": "The Ezra Klein Show",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "news",
+    "website": "https://www.nytimes.com/column/ezra-klein-podcast",
+    "rss": "https://feeds.simplecast.com/kEKXbjuJ"
+  },
+  {
+    "id": "conan",
+    "name": "Conan O’Brien Needs A Friend",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "comedy",
+    "website": "https://podcasts.apple.com/us/podcast/conan-obrien-needs-a-friend/id1438054347",
+    "rss": "https://feeds.simplecast.com/dHoohVNH"
+  },
+  {
+    "id": "crime-junkie",
+    "name": "Crime Junkie",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "stories",
+    "website": "https://podcasts.apple.com/us/podcast/crime-junkie/id1322200189",
+    "rss": "https://feeds.simplecast.com/qm_9xx0g"
+  },
+  {
+    "id": "diary-ceo",
+    "name": "The Diary of a CEO",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "stories",
+    "website": "https://podcasts.apple.com/us/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644",
+    "rss": "https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn"
+  },
+  {
+    "id": "hard-fork",
+    "name": "Hard Fork",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "news",
+    "website": "https://www.nytimes.com/column/hard-fork",
+    "rss": "https://feeds.simplecast.com/6HKOhNgS"
+  },
+  {
+    "id": "life-kit",
+    "name": "Life Kit",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "knowledge",
+    "website": "https://podcasts.apple.com/us/podcast/life-kit/id1461493560",
+    "rss": "https://feeds.npr.org/510338/podcast.xml"
+  },
+  {
+    "id": "indicator",
+    "name": "The Indicator from Planet Money",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "knowledge",
+    "website": "https://podcasts.apple.com/us/podcast/the-indicator-from-planet-money/id1320118593",
+    "rss": "https://feeds.npr.org/510325/podcast.xml"
+  },
+  {
+    "id": "science-vs",
+    "name": "Science Vs",
+    "kind": "podcast",
+    "language": "en",
+    "genre": "knowledge",
+    "website": "https://podcasts.apple.com/us/podcast/science-vs/id1051557000",
+    "rss": "https://feeds.megaphone.fm/sciencevs"
+  },
+  {
+    "id": "cnr-classical",
+    "name": "经典音乐广播",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "classical",
+    "website": "https://www.radio.cn/",
+    "sources": [
+      {
+        "url": "https://satellitepull.cnr.cn/live/wxdszs/playlist.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "rthk4",
+    "name": "香港电台第四台",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "classical",
+    "website": "https://www.rthk.hk/timetable/radio4",
+    "sources": [
+      {
+        "url": "https://rthkradio4-live.akamaized.net/hls/live/2040080/radio4/master.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "kusc",
+    "name": "Classical KUSC",
+    "kind": "radio",
+    "language": "en",
+    "genre": "classical",
+    "website": "https://www.kusc.org/",
+    "sources": [
+      {
+        "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/KUSCAAC64.aac",
+        "format": "aac"
+      }
+    ]
+  },
+  {
+    "id": "wqxr",
+    "name": "WQXR",
+    "kind": "radio",
+    "language": "en",
+    "genre": "classical",
+    "website": "https://www.wqxr.org/",
+    "sources": [
+      {
+        "url": "https://stream.wqxr.org/wqxr.aac",
+        "format": "aac"
+      }
+    ]
+  },
+  {
+    "id": "rnz-concert",
+    "name": "RNZ Concert",
+    "kind": "radio",
+    "language": "en",
+    "genre": "classical",
+    "website": "https://www.rnz.co.nz/concert",
+    "sources": [
+      {
+        "url": "https://radionz.streamguys1.com/concert/concert/playlist.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "rte-lyric",
+    "name": "RTÉ lyric fm",
+    "kind": "radio",
+    "language": "en",
+    "genre": "classical",
+    "website": "https://www.rte.ie/radio/lyricfm/",
+    "sources": [
+      {
+        "url": "https://icecast.rte.ie/lyric",
+        "format": "mp3"
+      }
+    ]
+  },
+  {
+    "id": "abc-classic",
+    "name": "ABC Classic",
+    "kind": "radio",
+    "language": "en",
+    "genre": "classical",
+    "website": "https://www.abc.net.au/listen/classic",
+    "sources": [
+      {
+        "url": "https://streaming.abc-cdn.net.au/audio/hls/classicfmnsw.m3u8?source=web",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "classical-king",
+    "name": "Classical KING",
+    "kind": "radio",
+    "language": "en",
+    "genre": "classical",
+    "website": "https://classicalking.org/listen",
+    "sources": [
+      {
+        "url": "https://classicalking.streamguys1.com/king-fm-aac-128k",
+        "format": "aac"
+      }
+    ]
+  },
+  {
+    "id": "jazz24",
+    "name": "Jazz24",
+    "kind": "radio",
+    "language": "en",
+    "genre": "jazz",
+    "website": "https://www.jazz24.org/listening",
+    "sources": [
+      {
+        "url": "https://knkx-live-a.edge.audiocdn.com/6285_64k",
+        "format": "aac"
+      }
+    ]
+  },
+  {
+    "id": "wbgo",
+    "name": "WBGO Jazz",
+    "kind": "radio",
+    "language": "en",
+    "genre": "jazz",
+    "website": "https://www.wbgo.org/wbgo",
+    "sources": [
+      {
+        "url": "https://ais-sa8.cdnstream1.com/3629_128.mp3",
+        "format": "mp3"
+      }
+    ]
+  },
+  {
+    "id": "wrti-jazz",
+    "name": "WRTI Jazz",
+    "kind": "radio",
+    "language": "en",
+    "genre": "jazz",
+    "website": "https://www.wrti.org/listen-live-to-wrti",
+    "sources": [
+      {
+        "url": "https://wrti-live.streamguys1.com/jazz-mp3",
+        "format": "mp3"
+      }
+    ]
+  },
+  {
+    "id": "jazz88",
+    "name": "Jazz88",
+    "kind": "radio",
+    "language": "en",
+    "genre": "jazz",
+    "website": "https://www.jazz88.fm/",
+    "sources": [
+      {
+        "url": "https://kbem-live.streamguys1.com/kbem_aac",
+        "format": "aac"
+      }
+    ]
+  },
+  {
+    "id": "kmhd",
+    "name": "KMHD",
+    "kind": "radio",
+    "language": "en",
+    "genre": "jazz",
+    "website": "https://www.kmhd.org/",
+    "sources": [
+      {
+        "url": "https://ais-sa3.cdnstream1.com/2442_128.aac",
+        "format": "aac"
+      }
+    ]
+  },
+  {
+    "id": "wdcb",
+    "name": "WDCB",
+    "kind": "radio",
+    "language": "en",
+    "genre": "jazz",
+    "website": "https://wdcb.org/",
+    "sources": [
+      {
+        "url": "https://wdcb-ice.streamguys1.com/wdcb128",
+        "format": "mp3"
+      }
+    ]
+  },
+  {
+    "id": "kcsm",
+    "name": "KCSM Jazz 91",
+    "kind": "radio",
+    "language": "en",
+    "genre": "jazz",
+    "website": "https://www.kcsm.org/",
+    "sources": [
+      {
+        "url": "https://ice7.securenetsystems.net/KCSM2",
+        "format": "mp3"
+      }
+    ]
+  },
+  {
+    "id": "jazz-fm91",
+    "name": "JAZZ.FM91",
+    "kind": "radio",
+    "language": "en",
+    "genre": "jazz",
+    "website": "https://jazz.fm/",
+    "sources": [
+      {
+        "url": "https://jazzfm91.streamb.live/SB00009?args=web_01",
+        "format": "mp3"
+      }
+    ]
+  },
+  {
+    "id": "cnr-music",
+    "name": "音乐之声",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "pop",
+    "website": "https://www.radio.cn/",
+    "sources": [
+      {
+        "url": "https://satellitepull.cnr.cn/live/wxyyzs/playlist.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "chongqing-music",
+    "name": "重庆音乐广播",
+    "language": "zh",
+    "kind": "radio",
+    "genre": "pop",
+    "website": "https://www.cbg.cn/",
+    "sources": [
+      {
+        "url": "https://satellitepull.cnr.cn/live/wxcqyygb/playlist.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "yunnan-music",
+    "name": "云南音乐广播",
+    "language": "zh",
+    "kind": "radio",
+    "genre": "pop",
+    "website": "https://www.yntv.cn/",
+    "sources": [
+      {
+        "url": "https://satellitepull.cnr.cn/live/wxynyygb/playlist.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "anhui-music",
+    "name": "安徽音乐广播",
+    "language": "zh",
+    "kind": "radio",
+    "genre": "pop",
+    "website": "https://www.ahtv.cn/",
+    "sources": [
+      {
+        "url": "https://satellitepull.cnr.cn/live/wxahyygb/playlist.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "bj-music",
+    "name": "北京音乐广播",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "pop",
+    "website": "https://www.btime.com/",
+    "sources": [
+      {
+        "url": "https://brtv-radiolive.rbc.cn/alive/fm974.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "gd-music",
+    "name": "广东音乐之声",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "pop",
+    "website": "https://m.gdtv.cn/",
+    "sources": [
+      {
+        "url": "https://satellitepull.cnr.cn/live/wxgdyyzs/playlist.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "zj-music",
+    "name": "浙江音乐调频",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "pop",
+    "website": "https://www.dt968.com/wap/radio/",
+    "sources": [
+      {
+        "url": "https://ali-m-l.cztv.com/channels/lantian/fm968/128k.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "js-music",
+    "name": "江苏音乐广播",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "pop",
+    "website": "https://www.jsbc.com/index.shtml",
+    "sources": [
+      {
+        "url": "https://lzlive.vojs.cn/jAmO6Ng/92/live.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "js-pop",
+    "name": "江苏经典流行音乐广播",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "pop",
+    "website": "https://www.jsbc.com/index.shtml",
+    "sources": [
+      {
+        "url": "https://lzlive.vojs.cn/2wtSfrS/92/live.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "guizhou-music",
+    "name": "贵州音乐广播",
+    "language": "zh",
+    "kind": "radio",
+    "genre": "pop",
+    "website": "https://www.gzstv.com/",
+    "sources": [
+      {
+        "url": "https://satellitepull.cnr.cn/live/wx32gzyygb/playlist.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "kexp",
+    "name": "KEXP",
+    "kind": "radio",
+    "language": "en",
+    "genre": "pop",
+    "website": "https://www.kexp.org/listen/",
+    "sources": [
+      {
+        "url": "https://kexp-mp3-128.streamguys1.com/kexp128.mp3",
+        "format": "mp3"
+      }
+    ]
+  },
+  {
+    "id": "radio-paradise",
+    "name": "Radio Paradise Main Mix",
+    "kind": "radio",
+    "language": "en",
+    "genre": "pop",
+    "website": "https://radioparadise.com/listen",
+    "sources": [
+      {
+        "url": "https://stream.radioparadise.com/mp3-128",
+        "format": "mp3"
+      }
+    ]
+  },
+  {
+    "id": "kcrw-eclectic",
+    "name": "KCRW Eclectic24",
+    "kind": "radio",
+    "language": "en",
+    "genre": "pop",
+    "website": "https://www.kcrw.com/live-now?channel=kcrwmusic",
+    "sources": [
+      {
+        "url": "https://streams.kcrw.com/e24_aac",
+        "format": "aac"
+      }
+    ]
+  },
+  {
+    "id": "triple-j",
+    "name": "ABC triple j",
+    "kind": "radio",
+    "language": "en",
+    "genre": "pop",
+    "website": "https://www.abc.net.au/triplej/live/triplej",
+    "sources": [
+      {
+        "url": "https://streaming.abc-cdn.net.au/audio/hls/triplejnsw.m3u8?source=web",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "cnr-news",
+    "name": "中国之声",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "general",
+    "website": "https://www.radio.cn/",
+    "sources": [
+      {
+        "url": "https://satellitepull.cnr.cn/live/wxzgzs/playlist.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "cnr-economy",
+    "name": "经济之声",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "general",
+    "website": "https://www.radio.cn/",
+    "sources": [
+      {
+        "url": "https://satellitepull.cnr.cn/live/wxjjzs/playlist.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "cnr-arts",
+    "name": "文艺之声",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "general",
+    "website": "https://www.radio.cn/",
+    "sources": [
+      {
+        "url": "https://satellitepull.cnr.cn/live/wxwyzs/playlist.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "cri-news",
+    "name": "环球资讯广播",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "general",
+    "website": "https://www.cri.cn/",
+    "sources": [
+      {
+        "url": "https://sk.cri.cn/905.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "cnr-traffic",
+    "name": "中国交通广播",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "general",
+    "website": "https://www.radio.cn/",
+    "sources": [
+      {
+        "url": "https://satellitepull.cnr.cn/live/wxzgjtgb/playlist.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "cnr-rural",
+    "name": "中国乡村之声",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "general",
+    "website": "https://country.cnr.cn/",
+    "sources": [
+      {
+        "url": "https://satellitepull.cnr.cn/live/wxxczs/playlist.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "bj-traffic",
+    "name": "北京交通广播",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "general",
+    "website": "https://www.btime.com/",
+    "sources": [
+      {
+        "url": "https://brtv-radiolive.rbc.cn/alive/fm1039.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "beijing-news",
+    "name": "北京新闻广播 FM94.5",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "general",
+    "website": "https://www.btime.com/",
+    "sources": [
+      {
+        "url": "https://satellitepull.cnr.cn/live/wxbjxwgb/playlist.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "smg-finance",
+    "name": "第一财经广播",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "general",
+    "website": "https://www.smg.cn/live/",
+    "sources": [
+      {
+        "url": "https://satellitepull.cnr.cn/live/wx32dycjgb/playlist.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "gd-news",
+    "name": "广东新闻广播",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "general",
+    "website": "https://m.gdtv.cn/",
+    "sources": [
+      {
+        "url": "https://satellitepull.cnr.cn/live/wxgdxwgb/playlist.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "js-news",
+    "name": "江苏新闻广播",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "general",
+    "website": "https://www.jsbc.com/index.shtml",
+    "sources": [
+      {
+        "url": "https://lzlive.vojs.cn/5Fo8mMX/92/live.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "zj-news",
+    "name": "浙江之声",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "general",
+    "website": "https://www.cztv.com/",
+    "sources": [
+      {
+        "url": "https://ali-m-l.cztv.com/channels/lantian/fm88/128k.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "fj-news",
+    "name": "福建新闻广播",
+    "kind": "radio",
+    "language": "zh",
+    "genre": "general",
+    "website": "https://www.fjtv.net/",
+    "sources": [
+      {
+        "url": "https://satellitepull.cnr.cn/live/wx32fjxwgb/playlist.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "cgtn-radio",
+    "name": "CGTN Radio",
+    "kind": "radio",
+    "language": "en",
+    "genre": "general",
+    "website": "https://radio.cgtn.com/CGTNRadioLive",
+    "sources": [
+      {
+        "url": "https://sk.cri.cn/am846.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "rthk3",
+    "name": "RTHK Radio 3",
+    "kind": "radio",
+    "language": "en",
+    "genre": "general",
+    "website": "https://www.rthk.hk/timetable/radio3?lang=en",
+    "sources": [
+      {
+        "url": "https://rthkradio3-live.akamaized.net/hls/live/2040079/radio3/master.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "bbc-world",
+    "name": "BBC World Service",
+    "kind": "radio",
+    "language": "en",
+    "genre": "general",
+    "website": "https://www.bbc.com/audio/world-service",
+    "sources": [
+      {
+        "url": "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service",
+        "format": "mp3"
+      }
+    ]
+  },
+  {
+    "id": "wnyc",
+    "name": "WNYC 93.9 FM",
+    "kind": "radio",
+    "language": "en",
+    "genre": "general",
+    "website": "https://www.wnyc.org/",
+    "sources": [
+      {
+        "url": "https://fm939.wnyc.org/wnycfm.aac",
+        "format": "aac"
+      }
+    ]
+  },
+  {
+    "id": "kqed",
+    "name": "KQED Public Radio",
+    "kind": "radio",
+    "language": "en",
+    "genre": "general",
+    "website": "https://www.kqed.org/radio",
+    "sources": [
+      {
+        "url": "https://streams.kqed.org/kqedradio?onsite=true",
+        "format": "mp3"
+      }
+    ]
+  },
+  {
+    "id": "rnz-national",
+    "name": "RNZ National",
+    "kind": "radio",
+    "language": "en",
+    "genre": "general",
+    "website": "https://www.rnz.co.nz/national",
+    "sources": [
+      {
+        "url": "https://radionz.streamguys1.com/national/national/national/national-mainstream/chunks.m3u8",
+        "format": "hls"
+      }
+    ]
+  },
+  {
+    "id": "cbc-toronto",
+    "name": "CBC Radio One Toronto",
+    "kind": "radio",
+    "language": "en",
+    "genre": "general",
+    "website": "https://www.cbc.ca/listen/live-radio",
+    "sources": [
+      {
+        "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/CBLAFM_CBC.mp3",
+        "format": "mp3"
+      }
+    ]
+  }
+]
