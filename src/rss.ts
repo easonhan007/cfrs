@@ -40,8 +40,7 @@ export function renderRssFeeds(feeds: RssFeed[], favorite: (feed: RssFeed) => st
 }
 
 export function renderRssDetail(feed: RssFeed, favorite: string): string {
-  return '<section class="detail rss-view" aria-labelledby="detail-title"><button class="back" data-action="back">' +
-    icon('back') + ' 返回列表</button><header class="rss-header"><div class="rss-heading">' +
+  return '<section class="detail rss-view" aria-labelledby="detail-title"><header class="rss-header"><div class="rss-heading">' +
     '<div class="rss-meta">' + sourceMeta(feed) + '</div><h1 id="detail-title" tabindex="-1" lang="' + feed.language +
     '" dir="auto">' + escape(feed.name) + '</h1></div>' + favorite + '</header>' +
     '<div class="rss-actions"><button class="rss-copy" data-action="rss-copy" data-id="' + feed.id +

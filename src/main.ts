@@ -15,7 +15,17 @@ import type { Episode, Kind, Show, Track } from './types';
 
 type Tab = Kind | 'rss';
 type Detail = { kind: 'podcast' | 'rss'; id: string };
+type BrowseState = { kind: Tab; language: string; genre: string; query: string; saved: boolean };
+type BrowseEntry = {
+  view: 'browse';
+  browse: BrowseState;
+  scroll: number;
+  opener?: Detail & { featured: boolean };
+};
+type DetailEntry = { view: 'detail'; browse: BrowseState; detail: Detail };
+type NavigationEntry = BrowseEntry | DetailEntry;
 
+const main = document.querySelector<HTMLElement>('#main')!;
 const view = document.querySelector<HTMLElement>('#view')!;
 const playerBar = document.querySelector<HTMLElement>('#player')!;
 const themeButton = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
@@ -34,8 +44,8 @@ function readFavorites(): Set<string> {
 }
 
 const favorites = readFavorites();
-const state = { kind: 'podcast' as Tab, language: '', genre: '', query: '', saved: false, detail: undefined as Detail | undefined };
-let browseScroll = 0;
+const state: BrowseState & { detail?: Detail } = defaultBrowse();
+let pendingBrowseRestore: BrowseEntry | undefined;
 let catalogStatus: 'loading' | 'ready' | 'error' = 'loading';
 let requestId = 0;
 let currentDetail: Episode[] | undefined;
@@ -128,7 +138,6 @@ function catalogStatusMarkup(): string {
 }
 
 function renderBrowse() {
-  currentDetail = undefined;
   syncUi();
   const rss = state.kind === 'rss' && !state.saved;
   if (!rss && !state.saved && catalogStatus !== 'ready') {
@@ -140,7 +149,7 @@ function renderBrowse() {
   const searchLabel = state.saved ? '搜索收藏名称' : rss ? '搜索订阅源' : '搜索节目名称';
   view.innerHTML = (!state.saved && !rss ? feature() : '') +
     '<section class="catalog' + (rss ? ' rss-view' : '') + '" aria-labelledby="catalog-title">' +
-    '<div class="catalog-intro"><' + titleTag + ' id="catalog-title">' + heading + '</' + titleTag +
+    '<div class="catalog-intro"><' + titleTag + ' id="catalog-title" tabindex="-1">' + heading + '</' + titleTag +
     '><span id="result-count" aria-live="polite"></span></div><div class="toolbar">' +
     '<label class="search">' + icon('search') + '<input id="search" type="search" placeholder="' + searchLabel +
     '" aria-label="' + searchLabel + '" value="' + escape(state.query) + '" autocomplete="off"></label>' +
@@ -224,18 +233,13 @@ function timeText(seconds: number): string {
   return hours ? hours + ':' + minutes.toString().padStart(2, '0') + ':' + tail : minutes + ':' + tail;
 }
 
-function renderDetail(show: Show, status: string, retry = false) {
-  syncUi();
-  view.innerHTML = '<section class="detail"><button class="back" data-action="back">' +
-    icon('back') + ' 返回列表</button><div class="detail-hero">' + artwork(show, 'cover-large') +
+function renderPodcastDetail(show: Show) {
+  view.innerHTML = '<section class="detail" aria-labelledby="detail-title"><div class="detail-hero">' + artwork(show, 'cover-large') +
     '<div><div class="meta">' + label(show) + ' <i></i> ' + (show.language === 'zh' ? '中文' : '英文') +
     '</div><h1 id="detail-title" tabindex="-1">' + escape(show.name) + '</h1>' +
     websiteLink(show.website, '节目官网', 'site-link') + '</div>' + favoriteButton(show.id, show.name) +
-    '</div><div class="catalog-intro"><h2>最近单集</h2>' +
-    (currentDetail ? '<span>' + currentDetail.length + ' 集</span>' : '') + '</div><div id="episodes">' +
-    (status ? '<div class="empty" role="status">' + status + (retry
-      ? ' <button class="text-action" data-action="details" data-id="' + show.id + '">重新加载</button>' : '') + '</div>'
-      : renderEpisodes(show)) + '</div></section>';
+    '</div><div class="catalog-intro"><h2>最近单集</h2><span id="episode-count" hidden></span></div>' +
+    '<div id="episodes" tabindex="-1"></div></section>';
 }
 
 function renderEpisodes(show: Show): string {
@@ -254,43 +258,36 @@ function renderEpisodes(show: Show): string {
   }).join('') + '</ul>';
 }
 
-async function openDetail(show: Show, moveFocus = true) {
-  if (!state.detail) browseScroll = window.scrollY;
-  state.detail = { kind: 'podcast', id: show.id };
+async function loadPodcastEpisodes(show: Show, retry = false) {
+  const target = view.querySelector<HTMLElement>('#episodes')!;
+  const count = view.querySelector<HTMLElement>('#episode-count')!;
+  if (retry) target.focus({ preventScroll: true });
   const id = ++requestId;
-  currentDetail = episodesCache.get(show.id);
-  renderDetail(show, currentDetail ? '' : '正在加载节目单…');
-  if (moveFocus) {
-    window.scrollTo(0, 0);
-    document.querySelector<HTMLElement>('#detail-title')?.focus({ preventScroll: true });
-  }
-  if (currentDetail) return;
   try {
-    const data = await fetchJson('/episodes/' + show.id + '.json');
-    if (!Array.isArray(data) || !data.length) throw new Error('节目单为空');
-    const episodes = data.slice(0, 20) as Episode[];
-    episodesCache.set(show.id, episodes);
+    let episodes = episodesCache.get(show.id);
+    if (!episodes) {
+      target.innerHTML = '<div class="empty" role="status">正在加载节目单…</div>';
+      const data = await fetchJson('/episodes/' + show.id + '.json');
+      if (!Array.isArray(data) || !data.length) throw new Error('节目单为空');
+      episodes = data.slice(0, 20) as Episode[];
+    }
     if (id !== requestId) return;
+    episodesCache.set(show.id, episodes);
     currentDetail = episodes;
-    renderDetail(show, '');
+    count.textContent = episodes.length + ' 集';
+    count.hidden = false;
+    target.innerHTML = renderEpisodes(show);
   } catch {
-    if (id === requestId) renderDetail(show, '节目单暂时无法加载。', true);
+    if (id !== requestId) return;
+    target.innerHTML = '<div class="empty" role="status">节目单暂时无法加载。 ' +
+      '<button class="text-action" data-action="podcast-retry" data-id="' + show.id + '">重新加载</button></div>';
   }
 }
 
-async function openRssDetail(feed: RssFeed) {
-  const opening = state.detail?.kind !== 'rss' || state.detail.id !== feed.id;
-  if (opening) {
-    browseScroll = window.scrollY;
-    state.detail = { kind: 'rss', id: feed.id };
-    view.innerHTML = renderRssDetail(feed, rssFavoriteButton(feed));
-    window.scrollTo(0, 0);
-    view.querySelector<HTMLElement>('#detail-title')?.focus({ preventScroll: true });
-  }
-
+async function loadRssDetail(feed: RssFeed, retry = false) {
   const target = view.querySelector<HTMLElement>('#rss-articles')!;
   const status = view.querySelector<HTMLElement>('#rss-article-status')!;
-  if (!opening) target.focus({ preventScroll: true });
+  if (retry) target.focus({ preventScroll: true });
   const id = ++requestId;
   target.innerHTML = '';
   status.className = 'loading';
@@ -357,21 +354,125 @@ function showTrack(show: Show, episode?: Episode): Track {
   };
 }
 
-function switchBrowse(kind: Tab, saved: boolean) {
-  Object.assign(state, { kind, language: '', genre: '', query: '', detail: undefined, saved });
-  requestId++;
-  renderBrowse();
-  window.scrollTo(0, 0);
+function defaultBrowse(kind: Tab = 'podcast', saved = false): BrowseState {
+  return { kind, language: '', genre: '', query: '', saved };
 }
+
+function entryFromLocation(): NavigationEntry {
+  const stored = (history.state as { cfrs?: NavigationEntry } | null)?.cfrs;
+  const params = new URLSearchParams(window.location.search);
+  const podcast = params.get('podcast');
+  const feed = params.get('feed');
+  const detail: Detail | undefined = podcast !== null ? { kind: 'podcast', id: podcast }
+    : feed !== null ? { kind: 'rss', id: feed } : undefined;
+  if (detail) {
+    if (stored?.view === 'detail' && stored.detail.kind === detail.kind && stored.detail.id === detail.id) return stored;
+    return { view: 'detail', browse: defaultBrowse(detail.kind), detail };
+  }
+  return stored?.view === 'browse' ? stored : { view: 'browse', browse: defaultBrowse(), scroll: 0 };
+}
+
+function writeEntry(entry: NavigationEntry, method: 'pushState' | 'replaceState') {
+  const url = new URL(window.location.href);
+  url.searchParams.delete('podcast');
+  url.searchParams.delete('feed');
+  if (entry.view === 'detail') {
+    url.searchParams.set(entry.detail.kind === 'podcast' ? 'podcast' : 'feed', entry.detail.id);
+  }
+  history[method]({ cfrs: entry }, '', url);
+}
+
+function restoreBrowsePosition() {
+  const entry = pendingBrowseRestore;
+  if (!entry || (catalogStatus === 'loading' && (state.saved || state.kind !== 'rss'))) return;
+  const heading = view.querySelector<HTMLElement>('#catalog-title');
+  if (!heading) return;
+  pendingBrowseRestore = undefined;
+  window.scrollTo(0, entry.scroll);
+  if (entry.opener) {
+    const { kind, id, featured } = entry.opener;
+    const action = kind === 'rss' ? 'rss-open' : 'details';
+    const selector = (featured ? '.hero-cta' : '.show-main') + '[data-action="' + action + '"][data-id="' + CSS.escape(id) + '"]';
+    (view.querySelector<HTMLElement>(selector) ?? heading).focus({ preventScroll: true });
+  }
+}
+
+function renderCurrentDetail(detail: Detail) {
+  syncUi();
+  if (detail.kind === 'rss') {
+    const feed = rssFeeds.get(detail.id);
+    if (feed) {
+      view.innerHTML = renderRssDetail(feed, rssFavoriteButton(feed));
+      void loadRssDetail(feed);
+    } else {
+      navigateToBrowse('rss', false, 'replaceState');
+      return;
+    }
+  } else {
+    if (catalogStatus !== 'ready') {
+      view.innerHTML = catalogStatusMarkup();
+      return;
+    }
+    const show = catalog.get(detail.id);
+    if (show?.kind !== 'podcast') {
+      navigateToBrowse('podcast', false, 'replaceState');
+      return;
+    }
+    renderPodcastDetail(show);
+    void loadPodcastEpisodes(show);
+  }
+  view.querySelector<HTMLElement>('#detail-title')?.focus({ preventScroll: true });
+}
+
+function renderEntry(entry: NavigationEntry) {
+  requestId++;
+  currentDetail = undefined;
+  pendingBrowseRestore = entry.view === 'browse' ? entry : undefined;
+  Object.assign(state, entry.browse, { detail: entry.view === 'detail' ? entry.detail : undefined });
+  if (entry.view === 'detail') {
+    renderCurrentDetail(entry.detail);
+    window.scrollTo(0, 0);
+    return;
+  }
+  window.scrollTo(0, 0);
+  renderBrowse();
+  restoreBrowsePosition();
+}
+
+function navigateToBrowse(kind: Tab, saved: boolean, method: 'pushState' | 'replaceState' = state.detail ? 'pushState' : 'replaceState') {
+  const entry: BrowseEntry = { view: 'browse', browse: defaultBrowse(kind, saved), scroll: 0 };
+  writeEntry(entry, method);
+  renderEntry(entry);
+}
+
+function navigateToDetail(detail: Detail, button: HTMLButtonElement) {
+  const { kind, language, genre, query, saved } = state;
+  const browse = { kind, language, genre, query, saved };
+  writeEntry({
+    view: 'browse', browse, scroll: window.scrollY,
+    opener: { ...detail, featured: button.classList.contains('hero-cta') },
+  }, 'replaceState');
+  const entry: DetailEntry = { view: 'detail', browse, detail };
+  writeEntry(entry, 'pushState');
+  renderEntry(entry);
+}
+
+history.scrollRestoration = 'manual';
+window.addEventListener('popstate', () => renderEntry(entryFromLocation()));
+document.querySelector('.skip')!.addEventListener('click', (event) => {
+  event.preventDefault();
+  main.focus();
+  main.scrollIntoView();
+});
 
 document.addEventListener('click', (event) => {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-action]');
   if (!button) return;
   const { action, id, value, episode } = button.dataset;
   const show = id ? catalog.get(id) : undefined;
-  if (action === 'home') switchBrowse('podcast', false);
-  if (action === 'saved') switchBrowse(state.kind, !state.saved);
-  if (action === 'tab' && (value === 'podcast' || value === 'radio' || value === 'rss')) switchBrowse(value, false);
+  if (action === 'home') navigateToBrowse('podcast', false);
+  if (action === 'saved') navigateToBrowse(state.kind, !state.saved);
+  if (action === 'tab' && (value === 'podcast' || value === 'radio' || value === 'rss')) navigateToBrowse(value, false);
   if (action === 'genre' && value !== undefined) {
     state.genre = value;
     view.querySelectorAll('.chip').forEach((chip) => chip.setAttribute('aria-pressed', String(chip === button)));
@@ -381,23 +482,21 @@ document.addEventListener('click', (event) => {
     const entry = id.startsWith(rssFavoritePrefix) ? rssFeeds.get(id.slice(rssFavoritePrefix.length)) : show;
     if (entry) updateFavorite(id, entry.name, button);
   }
-  if (action === 'details' && show) void openDetail(show, !state.detail);
+  if (action === 'details' && show?.kind === 'podcast' && !state.detail) {
+    navigateToDetail({ kind: 'podcast', id: show.id }, button);
+  }
+  if (action === 'podcast-retry' && show && state.detail?.kind === 'podcast' && state.detail.id === show.id) {
+    void loadPodcastEpisodes(show, true);
+  }
   if (id && (action === 'rss-open' || action === 'rss-retry' || action === 'rss-copy')) {
     const feed = rssFeeds.get(id);
     if (feed) {
-      if (action === 'rss-copy') void copyRssUrl(feed, view);
-      else void openRssDetail(feed);
+      if (action === 'rss-open' && !state.detail) navigateToDetail({ kind: 'rss', id }, button);
+      if (state.detail?.kind === 'rss' && state.detail.id === id) {
+        if (action === 'rss-retry') void loadRssDetail(feed, true);
+        if (action === 'rss-copy') void copyRssUrl(feed, view);
+      }
     }
-  }
-  if (action === 'back' && state.detail) {
-    const { kind, id: previous } = state.detail;
-    const openAction = kind === 'rss' ? 'rss-open' : 'details';
-    state.detail = undefined;
-    requestId++;
-    renderBrowse();
-    window.scrollTo(0, browseScroll);
-    view.querySelector<HTMLElement>('[data-action="' + openAction + '"][data-id="' + previous + '"]')
-      ?.focus({ preventScroll: true });
   }
   if (action === 'radio' && show) {
     if (player.track?.key === show.id) player.resume();
@@ -445,14 +544,20 @@ playerBar.addEventListener('input', (event) => {
 
 function updateCatalogView() {
   syncUi();
-  if (state.detail) return;
+  if (state.detail) {
+    if (state.detail.kind === 'podcast') renderCurrentDetail(state.detail);
+    return;
+  }
   if (state.saved && view.querySelector('#results')) renderResults();
   else if (state.saved || state.kind !== 'rss') renderBrowse();
+  restoreBrowsePosition();
 }
 
 async function initialize() {
-  catalogStatus = 'loading';
-  updateCatalogView();
+  if (catalogStatus === 'error') {
+    catalogStatus = 'loading';
+    updateCatalogView();
+  }
   try {
     const shows = await fetchJson('/catalog.json') as Show[];
     if (!Array.isArray(shows) || !shows.length) throw new Error('节目清单为空');
@@ -469,4 +574,5 @@ async function initialize() {
   updateCatalogView();
 }
 
+renderEntry(entryFromLocation());
 void initialize();

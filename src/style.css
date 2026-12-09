@@ -133,8 +133,6 @@ svg { display: block; width: 22px; height: 22px; flex: none; }
 .loading, .empty { margin: 10px 0; padding: 28px 0; color: var(--muted); line-height: 1.6; }
 .text-action { appearance: none; min-height: 44px; border: 0; background: transparent; color: var(--berry); text-decoration: underline; }
 .detail { margin-top: 16px; }
-.back { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 6px 0 0; border: 0; background: transparent; color: var(--muted); }
-.back svg { width: 20px; height: 20px; }
 .detail-hero { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 13px; margin: 10px 0 28px; padding: 16px; background: #efe7dd; border-radius: 15px; }
 .cover-large { width: clamp(56px, 16vw, 104px); }
 .cover-large b { font-size: clamp(19px, 5vw, 30px); }
