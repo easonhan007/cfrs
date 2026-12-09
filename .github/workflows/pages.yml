@@ -2,6 +2,7 @@ name: Refresh and deploy
 on:
   schedule:
     - cron: "17 22 * * *"
+    - cron: "17 4,10,16 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,12 +26,20 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
-      - run: npm run refresh
+      - name: Refresh podcasts
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 22 * * *'
+        run: npm run refresh
+      - name: Restore published podcast snapshots
+        id: restore_episodes
+        if: github.event.schedule == '17 4,10,16 * * *' && vars.PAGES_RELEASE_ENABLED == 'true'
+        continue-on-error: true
+        run: npm run refresh -- --published-only
+      - run: npm run refresh:rss
       - run: npm run check && npm run build
       - run: node scripts/manifest.mjs
         id: manifest
       - name: Deploy production
-        if: vars.PAGES_RELEASE_ENABLED == 'true' && steps.manifest.outputs.changed == 'true'
+        if: vars.PAGES_RELEASE_ENABLED == 'true' && steps.manifest.outputs.changed == 'true' && steps.restore_episodes.outcome != 'failure'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -1,8 +1,8 @@
 # CFRS
 
-移动端优先的中文播客与电台目录。收录 50 档播客和 50 路电台，音频直接从节目方加载。收藏和播客进度保存在当前浏览器。
+移动端优先的播客、电台与 RSS 目录。收录 50 档播客、50 路电台和 16 个中英文 RSS 订阅源。音频直接从节目方加载。收藏和播客进度保存在当前浏览器。
 
-公共页眉的「墨水屏」按钮适用于播客、电台、收藏、单集详情和底部播放器。主题选择由浏览器记住，切换时可继续收听当前节目。
+公共页眉的「墨水屏」按钮适用于所有栏目、内容详情、收藏和底部播放器。主题选择由浏览器记住，切换时可继续收听当前节目。RSS 使用系统字体，以单列展示文章标题和摘要。
 
 [Cloudflare Pages 验收预览](https://preview.shengbo-listen.pages.dev/)
 
@@ -35,7 +35,20 @@ npm run check && npm run build
 
 每档播客生成至多 20 集滚动数据。RSS 或首批音频校验失败时优先保留线上快照，然后使用源码携带的基线。构建校验条目数、分类配额、源格式和单集数据。页面会在播放失败时提供重试与节目原始站点。
 
-GitHub Actions 配置为北京时间每天 06:17，并保留手动运行入口。仓库变量使用 `PAGES_PROJECT`、`PAGES_URL` 和 `CLOUDFLARE_ACCOUNT_ID`。生产部署使用账号范围内具有 Cloudflare Pages Edit 权限的 `CLOUDFLARE_API_TOKEN` 仓库 Secret。完成真机验收后，将 `PAGES_RELEASE_ENABLED` 设置为 `true`。工作流用构建清单判断内容是否变化。
+播客在北京时间每天 06:17 和手动运行工作流时刷新。仓库变量使用 `PAGES_PROJECT`、`PAGES_URL` 和 `CLOUDFLARE_ACCOUNT_ID`。生产部署使用账号范围内具有 Cloudflare Pages Edit 权限的 `CLOUDFLARE_API_TOKEN` 仓库 Secret。完成真机验收后，将 `PAGES_RELEASE_ENABLED` 设置为 `true`。工作流用构建清单判断内容是否变化。
+
+## RSS 订阅
+
+「RSS」栏目支持按科技、新闻、数码、AI 和语言筛选，也可以搜索源名称。从源详情可复制订阅地址、访问官网或打开原文。收藏的订阅源会显示在「收藏」里。
+
+```sh
+npm run refresh:rss             # 更新所有订阅源
+npm run refresh:rss -- qbitai   # 只刷新量子位
+```
+
+`content/rss.json` 维护订阅源清单。`public/rss/` 携带每源最多 20 篇文章的静态快照，浏览器按需从本站加载。GitHub Actions 在北京时间 00:17、06:17、12:17 和 18:17 刷新 RSS，手动运行时也会刷新。
+
+源失效时依次使用线上和本地快照。只刷新 RSS 的生产发布会沿用 `PAGES_URL` 上的播客快照。若有播客快照无法读取或未通过校验，工作流会跳过本次生产部署并记录原因。
 
 ## 大陆 CDN 测速
 

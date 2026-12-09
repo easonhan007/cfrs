@@ -1,6 +1,6 @@
-import { mkdir, rename, writeFile } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 import { XMLParser } from 'fast-xml-parser';
-import { httpsUrl, json, readJson, sha256 } from './common.mjs';
+import { httpsUrl, readFeedText, readJson, readPublishedSnapshot, readSnapshot, sha256, writeSnapshot } from './common.mjs';
 
 const catalog = await readJson('content/catalog.json');
 const directory = 'public/episodes';
@@ -68,22 +68,7 @@ function parse(xml) {
 
 async function fetchFeed(source) {
   const response = await fetch(source, { headers: agent, signal: AbortSignal.timeout(13000) });
-  if (!response.ok || !httpsUrl(response.url) || !response.body) throw new Error('RSS HTTP ' + response.status);
-  const reader = response.body.getReader();
-  const chunks = [];
-  let bytes = 0;
-  try {
-    for (;;) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      bytes += value.length;
-      if (bytes > 24 * 1024 * 1024) throw new Error('RSS exceeds 24 MiB');
-      chunks.push(value);
-    }
-  } finally {
-    await reader.cancel().catch(() => {});
-  }
-  return parse(Buffer.concat(chunks).toString('utf8'));
+  return parse(await readFeedText(response, 24 * 1024 * 1024));
 }
 
 async function probeEpisode(episode) {
@@ -103,36 +88,14 @@ async function probeEpisode(episode) {
 
 function validSnapshot(snapshot) {
   return Array.isArray(snapshot) && snapshot.length > 0 && snapshot.length <= 20 &&
-    snapshot.every((episode) => episode?.id && episode?.title && httpsUrl(episode?.audio?.url));
+    snapshot.every((episode) => /^[0-9a-f]{20}$/.test(episode?.id) &&
+      typeof episode?.title === 'string' && episode.title.trim() && httpsUrl(episode?.audio?.url) &&
+      ['mp3', 'aac', 'hls'].includes(episode?.audio?.format)) &&
+    new Set(snapshot.map(({ id }) => id)).size === snapshot.length;
 }
 
-async function existing(show, file) {
-  if (previousRoot) {
-    try {
-      const response = await fetch(previousRoot + '/episodes/' + show.id + '.json', {
-        signal: AbortSignal.timeout(6500), cache: 'no-cache',
-      });
-      if (response.ok) {
-        const previous = await response.json();
-        if (validSnapshot(previous)) return previous;
-      }
-      await response.body?.cancel();
-    } catch {
-      // A committed snapshot is the fallback if production is unreachable.
-    }
-  }
-  try {
-    const snapshot = await readJson(file);
-    return validSnapshot(snapshot) ? snapshot : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-async function store(file, snapshot) {
-  const temporary = file + '.' + process.pid + '.tmp';
-  await writeFile(temporary, json(snapshot));
-  await rename(temporary, file);
+function readPublishedEpisodes(show) {
+  return readPublishedSnapshot(previousRoot, '/episodes/' + show.id + '.json', validSnapshot);
 }
 
 async function refresh(show) {
@@ -145,16 +108,16 @@ async function refresh(show) {
       if (!(await Promise.all(episodes.slice(0, 4).map(probeEpisode))).some(Boolean)) {
         throw new Error('No HTTPS audio verified among first four episodes');
       }
-      await store(file, episodes);
+      await writeSnapshot(file, episodes);
       console.log('OK', show.id, episodes.length);
       return true;
     } catch (error) {
       lastError = error.message;
     }
   }
-  const previous = await existing(show, file);
+  const previous = await readPublishedEpisodes(show) ?? await readSnapshot(file, validSnapshot);
   if (previous) {
-    await store(file, previous);
+    await writeSnapshot(file, previous);
     console.log('KEPT', show.id, lastError);
     return true;
   }
@@ -162,11 +125,25 @@ async function refresh(show) {
   return false;
 }
 
-await mkdir(directory, { recursive: true });
 const request = new Set(process.argv.slice(2));
+const publishedOnly = request.delete('--published-only');
 const shows = catalog.filter((show) => show.kind === 'podcast' && (!request.size || request.has(show.id)));
+await mkdir(directory, { recursive: true });
+
 const results = [];
 for (let index = 0; index < shows.length; index += 6) {
-  results.push(...await Promise.all(shows.slice(index, index + 6).map(refresh)));
+  const action = publishedOnly ? readPublishedEpisodes : refresh;
+  results.push(...await Promise.all(shows.slice(index, index + 6).map(action)));
 }
-if (!shows.length || results.includes(false)) process.exitCode = 1;
+if (publishedOnly) {
+  const missing = shows.filter((_, index) => !results[index]);
+  if (!previousRoot || !shows.length || missing.length) {
+    console.error('无法沿用线上播客快照，跳过本次生产发布。', missing.map(({ id }) => id).join(', '));
+    process.exitCode = 1;
+  } else {
+    await Promise.all(shows.map(({ id }, index) => writeSnapshot(directory + '/' + id + '.json', results[index])));
+    console.log('已沿用线上播客快照', shows.length);
+  }
+} else if (!shows.length || results.includes(false)) {
+  process.exitCode = 1;
+}

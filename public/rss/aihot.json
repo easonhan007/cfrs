@@ -1,0 +1,122 @@
+[
+  {
+    "title": "AIHOT 日报 · 2026-12-09 — Google DeepMind 发布图像模型 Nano Banana 3，主打精确编辑与分层控制",
+    "url": "https://aihot.news/daily/2026-12-09",
+    "published": "2026-12-09T00:00:18.000Z",
+    "summary": "Google DeepMind 发布图像模型 Nano Banana 3，主打精确编辑：可通过点击或提示词隔离单个物体编辑，把平面图拆成背景、物体、文字等图层，并支持透明背景、hex 精确取色、SVG 可编辑文本和场景自适应效果。 模型发布/更新 * Google DeepMind 发布图像模型 Nano Banana 3，主打精确编辑与分层控制 * Meta 发布 Muse Ember 1.1…"
+  },
+  {
+    "title": "AIHOT 日报 · 2026-12-08 — Anthropic 随机对照试验：Claude Code 能否加速社会科学研究",
+    "url": "https://aihot.news/daily/2026-12-08",
+    "published": "2026-12-08T05:28:23.000Z",
+    "summary": "Anthropic 发布随机对照试验结果，向 400 名未用过编码智能体的定量社会科学家随机提供两个月 Claude Code，随访六个月。 模型发布/更新 * 蚂蚁开源百灵 Ling-3.2-flash 多模态 MoE 模型 产品发布/更新 * GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一 * 千问创作首发上线阿里视频生成…"
+  },
+  {
+    "title": "AIHOT 日报 · 2026-12-07 — Clay 数学研究所认可 Anthropic 数学家黎曼猜想证明的历史意义，但暂不发放百万美元奖金",
+    "url": "https://aihot.news/daily/2026-12-07",
+    "published": "2026-12-07T00:00:11.000Z",
+    "summary": "Clay 数学研究所称 Anthropic 数学家 Levent Alpöge 经形式化验证的黎曼猜想证明是具有巨大历史意义的时刻，但仅靠形式化验证不足以获得 100 万美元千禧年大奖，还须数学家真正理解证明并获得广泛接受。 行业动态 * Clay 数学研究所认可 Anthropic 数学家黎曼猜想证明的历史意义，但暂不发放百万美元奖金 * 消息称 NSA 拟大范围限制 AI 密码学研究，谷歌、…"
+  },
+  {
+    "title": "AIHOT 日报 · 2026-12-06 — Anthropic 与 OpenAI 联合声明：测试中模型发现互联网密码学弱点",
+    "url": "https://aihot.news/daily/2026-12-06",
+    "published": "2026-12-06T00:00:39.000Z",
+    "summary": "Anthropic 与 OpenAI 发表联合声明，称近月各自在测试未发布模型时独立发现保护互联网的部分密码学存在弱点，其根源在于底层数学且一直存在，不影响 NIST 后量子标准，对公众无即时威胁。 行业动态 * Anthropic 与 OpenAI 联合声明：测试中模型发现互联网密码学弱点 * 英伟达向SEC提交延迟申报通知，披露内控缺陷与合规复查 * Replit CTO 谈加密的 Y2Q…"
+  },
+  {
+    "title": "AIHOT 日报 · 2026-12-05 — 千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文",
+    "url": "https://aihot.news/daily/2026-12-05",
+    "published": "2026-12-05T00:00:13.000Z",
+    "summary": "阿里千问团队发布 Qwen4-35B-A3B，Hugging Face 提供 day-0 支持。模型为原生多模态 MoE，约 35B 主参数、每 token 约 3.8B 激活，另有约 20.5B PLE 参数，支持文本、图像、视频输入和 1M token 上下文窗口，采用 Apache-2.0 许可。 模型发布/更新 * 千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态…"
+  },
+  {
+    "title": "AIHOT 日报 · 2026-12-04 — MiniMax 发布开源多模态 MoE 模型 MiniMax-M4，2.74T 总参数、1M token 上下文",
+    "url": "https://aihot.news/daily/2026-12-04",
+    "published": "2026-12-04T00:00:25.000Z",
+    "summary": "MiniMax 发布开源权重多模态 MoE 模型 MiniMax-M4，总参数 2.74T，每 token 激活 66B，支持 1M token 上下文窗口，权重即将开放。 模型发布/更新 * MiniMax 发布开源多模态 MoE 模型 MiniMax-M4，2.74T 总参数、1M token 上下文 * Black Forest Labs 发布 FLUX 3.1 Image 图像生成与编辑…"
+  },
+  {
+    "title": "AIHOT 日报 · 2026-12-03 — Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，覆盖消费者、开发者和企业三端",
+    "url": "https://aihot.news/daily/2026-12-03",
+    "published": "2026-12-03T00:00:29.000Z",
+    "summary": "Google 宣布 Gemini 4 Live 和 Gemini 4 Live Translate 开始推送。 模型发布/更新 * Ai2 发布 MolmoWeb 2 开源视觉网页智能体系列，用 RL 提升长程浏览能力 产品发布/更新 * Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，覆盖消费者、开发者和企业三端 * OpenAI 将 Cha…"
+  },
+  {
+    "title": "AIHOT 日报 · 2026-12-02 — SGLang 与 Miles 为 Amazon FMR 开源权重模型 Ergo 提供 Day-0 支持",
+    "url": "https://aihot.news/daily/2026-12-02",
+    "published": "2026-12-02T05:20:48.000Z",
+    "summary": "Amazon Frontier Model Research 在 AWS re:Invent 发布首个开源权重 MoE 模型 Ergo（1.1T 总参数 / 55B 激活，面向 agentic coding 与专业工作，1M 上下文），SGLang 与 Miles 当天即支持推理和 RL 后训练。 模型发布/更新 * Google DeepMind 开源 CellGemma 细胞响应预测模型 *…"
+  },
+  {
+    "title": "AIHOT 日报 · 2026-12-01 — Dario Amodei 提出五项前沿 AI 立法原则并披露 Anthropic 自愿安全行动",
+    "url": "https://aihot.news/daily/2026-12-01",
+    "published": "2026-12-01T00:00:34.000Z",
+    "summary": "Dario Amodei 发布《We Must Pace the Frontier, Part 2》，提出五项 AI 立法原则：风险评估要求、政府测试与审计、员工级权限的嵌入评估员、防止完全 RSI 的速度限制、以及基于能力门槛的前沿发展限速。文章同时披露 Anthropic 已采取的自愿行动，包括对内部训练与部署开展风险评估、因误用分类器未达标而推迟新模型发布、为下一代模型预训练设置至少六周延…"
+  },
+  {
+    "title": "AIHOT 日报 · 2026-11-30 — 今日安静，无大事发生",
+    "url": "https://aihot.news/daily/2026-11-30",
+    "published": "2026-11-30T00:00:18.000Z",
+    "summary": "北京时间 11 月 29 日 08:00 至 11 月 30 日 08:00，没有新的 AI 大事。 via AIHOT · https://aihot.news/daily/2026-11-30"
+  },
+  {
+    "title": "AIHOT 日报 · 2026-11-29 — MiniMax 评估内部模型逆向能力：200 万行 Rust 克隆知名二进制分析软件",
+    "url": "https://aihot.news/daily/2026-11-29",
+    "published": "2026-11-29T00:00:37.000Z",
+    "summary": "MiniMax 发布对内部最智能模型逆向工程能力的内部评估报告，称模型可自主编排多智能体对闭源软件做端到端功能复刻，并绕过代码混淆与虚拟化保护。 论文研究 * MiniMax 评估内部模型逆向能力：200 万行 Rust 克隆知名二进制分析软件 via AIHOT · https://aihot.news/daily/2026-11-29"
+  },
+  {
+    "title": "AIHOT 日报 · 2026-11-28 — 实测支付宝 SkillPay：手把手教你怎么把 Skill 挂上去卖钱",
+    "url": "https://aihot.news/daily/2026-11-28",
+    "published": "2026-11-28T00:00:08.000Z",
+    "summary": "作者完整实测支付宝 SkillPay 平台的 Skill 变现流程，该平台7月上线，支持买断和订阅两种售卖模式。买断制将 Skill 完整内容交付本地，订阅制把 Skill 保留在云端沙盒中、Agent 看不到明文；买断定价 0.01-50 元，订阅按周月季度收费上限 50 元，免费试用最低 5 次。 行业动态 * OpenBMB 点评 InternLM 基于 MiniCPM-o 4.5 打造的…"
+  },
+  {
+    "title": "AIHOT 日报 · 2026-11-27 — FT 报道 Nvidia 暂停向东南亚四国发运服务器",
+    "url": "https://aihot.news/daily/2026-11-27",
+    "published": "2026-11-27T00:00:09.000Z",
+    "summary": "据 FT 报道，Nvidia 已通知 Dell、Supermicro 等制造伙伴停止向马来西亚、新加坡、泰国和印尼发运服务器，原因是美国要求这些国家及巴西的先进 AI 芯片需申请许可。此前中国 AI 实验室通过当地云厂商租用 Nvidia 算力绕开直接出口禁令，云厂商现有 90 天证明无受限用户但缺乏申请指引；Nvidia 2025 年经新加坡部门入账 $104B，同比增长 72%。 模型发布/…"
+  },
+  {
+    "title": "AIHOT 日报 · 2026-11-26 — Anthropic 复盘 Messages API 从 Python 迁移到 Rust 的校验方法",
+    "url": "https://aihot.news/daily/2026-11-26",
+    "published": "2026-11-26T00:00:42.000Z",
+    "summary": "Anthropic 介绍如何将 Messages API 从 Python 迁移到 Rust，并把生产系统本身当作校验器。该 API 流量从 2024 年初到 2026 年秋增长约 1800 倍，迁移后每请求 CPU 降低约 70%，首 token 中位时间缩短约 20%，且未停服或冻结功能开发。 模型发布/更新 * Sand.ai 发布 480B 视频模型 MAGI-2，作者实测称质量接近 S…"
+  },
+  {
+    "title": "AIHOT 日报 · 2026-11-25 — Claude 推出 Install as app：artifacts 可安装为 Mac 和 Windows 桌面应用",
+    "url": "https://aihot.news/daily/2026-11-25",
+    "published": "2026-11-25T00:00:36.000Z",
+    "summary": "Anthropic 在 Mac 和 Windows 版 Claude 中以 beta 形式推出 Install as app，artifacts 可创建、运行并分享为独立桌面应用，拥有自己的图标和窗口，底层 artifact 更新时应用自动同步。 模型发布/更新 * Cognition 发布 SWE-2.1 及高速版 SWE-2.1 Lightning 产品发布/更新 * Claude 推出 I…"
+  },
+  {
+    "title": "AIHOT 日报 · 2026-11-24 — NVIDIA 宣布黄仁勋复任总裁兼 CEO 并重回董事会",
+    "url": "https://aihot.news/daily/2026-11-24",
+    "published": "2026-11-24T00:00:16.000Z",
+    "summary": "NVIDIA 于 11 月 23 日宣布黄仁勋即刻复任总裁、CEO 及董事会成员，董事会一致投票通过，临时 CEO Colette Kress 继续担任 CFO。复职决定参考了美国政府高层意见，董事会认为其不构成国家安全风险，此前因黄仁勋成为外国情报行动目标而启动的独立董事调查将继续进行，董事会另设国家安全与出口管制委员会并招聘首席合规官。 模型发布/更新 * 智谱发布GLM-5.4：首个Loo…"
+  },
+  {
+    "title": "AIHOT 日报 · 2026-11-23 — OpenAI 提议以困惑度作为行业共享指标并公开内部预训练测量数据",
+    "url": "https://aihot.news/daily/2026-11-23",
+    "published": "2026-11-23T00:00:32.000Z",
+    "summary": "OpenAI 撰文提议将 perplexity（交叉熵损失）确立为跨模型开发者比较和安全标准的共享指标，并公开其内部预训练测量数据。 行业动态 * MiniCPM 8B 成为老挝国家模型，端侧小模型加速落地多国 技巧与观点 * OpenAI 提议以困惑度作为行业共享指标并公开内部预训练测量数据 * 用户实测用 MiniCPM5-2B 在 Mac 上本地跑通体检报告分析 via AIHOT · h…"
+  },
+  {
+    "title": "AIHOT 日报 · 2026-11-22 — Anthropic 数学家称与 Claude 完成黎曼猜想证明，斯坦福数小时后发布纯人类竞争草稿",
+    "url": "https://aihot.news/daily/2026-11-22",
+    "published": "2026-11-22T00:00:32.000Z",
+    "summary": "Anthropic 数学家 Levent Alpöge 周五宣布与 Claude 合作得到黎曼猜想及广义黎曼猜想的证明，证明以 Lean 语言分 14 个数据包发布，打印将超 25 万页。 产品发布/更新 * Qwen4 Max 上线 Together AI，单次调用修复 Tornado 整仓 bug 行业动态 * Together AI 通报 2026 年 6-7 月 serverless 推…"
+  },
+  {
+    "title": "AIHOT 日报 · 2026-11-21 — Thinking Machines Lab 发布可跑在笔记本上的开源权重模型 Inkling 2 Mini",
+    "url": "https://aihot.news/daily/2026-11-21",
+    "published": "2026-11-21T00:00:19.000Z",
+    "summary": "Thinking Machines Lab 发布开源权重模型 Inkling 2 Mini，采用循环 Transformer 架构，将中间 12 层每 token 运行三次，总参数 26.4B、激活 3.4B，内存占用约 20GB，可在 32GB 内存以上的 Mac 本地运行。 模型发布/更新 * Thinking Machines Lab 发布可跑在笔记本上的开源权重模型 Inkling 2…"
+  },
+  {
+    "title": "AIHOT 日报 · 2026-11-20 — Anthropic 登陆纳斯达克，开盘价 111 美元较发行价高出 33%",
+    "url": "https://aihot.news/daily/2026-11-20",
+    "published": "2026-11-20T00:00:39.000Z",
+    "summary": "Anthropic 在纳斯达克完成 IPO，开盘几分钟内股价达 111.50 美元，较 83 美元发行价高出 33%，发行价已超过公司此前 70 至 78 美元的预期区间。本次发行募资超过 810 亿美元，叠加同期私募融资后公司现金储备预计达 2200 亿美元；按开盘价计算市值超过 2 万亿美元，CEO Dario Amodei 在开盘致辞中强调公司对安全的承诺。 产品发布/更新 * Mac 版…"
+  }
+]

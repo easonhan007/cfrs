@@ -3,15 +3,27 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "predev": "node scripts/prepare-assets.mjs",
     "dev": "vite --host 127.0.0.1",
-    "check": "tsc --noEmit && node scripts/check-catalog.mjs",
+    "check": "tsc --noEmit && node scripts/check-catalog.mjs && node scripts/check-rss.mjs",
     "build": "node scripts/prepare-assets.mjs && vite build --emptyOutDir",
     "refresh": "node scripts/refresh.mjs",
+    "refresh:rss": "node scripts/refresh-rss.mjs",
     "preview": "vite preview --host 127.0.0.1"
   },
-  "dependencies": { "fast-xml-parser": "5.7.1", "hls.js": "1.7.4" },
-  "devDependencies": { "@types/node": "22.20.7", "typescript": "5.9.3", "vite": "7.3.8", "wrangler": "4.171.0" }
+  "dependencies": {
+    "fast-xml-parser": "5.12.1",
+    "hls.js": "1.7.4"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "html-to-text": "10.0.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "wrangler": "4.171.0"
+  }
 }

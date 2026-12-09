@@ -1,0 +1,18 @@
+[
+  { "id": "solidot", "name": "Solidot", "category": "technology", "language": "zh", "website": "https://www.solidot.org/", "url": "https://www.solidot.org/index.rss" },
+  { "id": "ithome", "name": "IT之家", "category": "technology", "language": "zh", "website": "https://www.ithome.com/", "url": "https://www.ithome.com/rss/" },
+  { "id": "ars-technica", "name": "Ars Technica", "category": "technology", "language": "en", "website": "https://arstechnica.com/", "url": "https://arstechnica.com/feed/" },
+  { "id": "techcrunch", "name": "TechCrunch", "category": "technology", "language": "en", "website": "https://techcrunch.com/", "url": "https://techcrunch.com/feed/" },
+  { "id": "rthk-news", "name": "香港电台 · 大中华", "category": "news", "language": "zh", "website": "https://news.rthk.hk/rthk/ch/", "url": "https://rthk.hk/rthk/news/rss/c_expressnews_greaterchina.xml" },
+  { "id": "cna-world", "name": "中央通讯社 · 国际", "category": "news", "language": "zh", "website": "https://www.cna.com.tw/list/aopl.aspx", "url": "https://feeds.feedburner.com/rsscna/intworld" },
+  { "id": "guardian-world", "name": "The Guardian · World", "category": "news", "language": "en", "website": "https://www.theguardian.com/world", "url": "https://www.theguardian.com/world/rss" },
+  { "id": "al-jazeera", "name": "Al Jazeera", "category": "news", "language": "en", "website": "https://www.aljazeera.com/", "url": "https://www.aljazeera.com/xml/rss/all.xml" },
+  { "id": "sspai", "name": "少数派", "category": "gadgets", "language": "zh", "website": "https://sspai.com/", "url": "https://sspai.com/feed" },
+  { "id": "ifanr", "name": "爱范儿", "category": "gadgets", "language": "zh", "website": "https://www.ifanr.com/", "url": "https://www.ifanr.com/feed" },
+  { "id": "the-verge", "name": "The Verge", "category": "gadgets", "language": "en", "website": "https://www.theverge.com/", "url": "https://www.theverge.com/rss/index.xml" },
+  { "id": "9to5mac", "name": "9to5Mac", "category": "gadgets", "language": "en", "website": "https://9to5mac.com/", "url": "https://9to5mac.com/feed/" },
+  { "id": "qbitai", "name": "量子位", "category": "ai", "language": "zh", "website": "https://www.qbitai.com/", "url": "https://www.qbitai.com/feed" },
+  { "id": "aihot", "name": "AIHOT 日报", "category": "ai", "language": "zh", "website": "https://aihot.news/", "url": "https://aihot.news/feed/daily.xml" },
+  { "id": "openai-news", "name": "OpenAI News", "category": "ai", "language": "en", "website": "https://openai.com/news/", "url": "https://openai.com/news/rss.xml" },
+  { "id": "hugging-face", "name": "Hugging Face Blog", "category": "ai", "language": "en", "website": "https://huggingface.co/blog", "url": "https://huggingface.co/blog/feed.xml" }
+]

@@ -1,0 +1,134 @@
+.rss-view .catalog-intro {
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.rss-view .catalog-intro h1 {
+  margin: 0;
+  font-size: clamp(1.625rem, 5vw, 2.25rem);
+  line-height: 1.2;
+}
+.rss-view .catalog-intro > span, .rss-view .language select, .rss-view .chip {
+  font-size: 1rem;
+}
+.rss-view .genres {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.rss-view .chip { padding-inline: 9px; }
+.rss-list {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+.rss-list > li { border-bottom: 1px solid var(--border); }
+.rss-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.rss-source {
+  min-height: 64px;
+  padding-inline: 4px;
+}
+.rss-source-text {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 2px;
+}
+.rss-source-text strong {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.rss-meta {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.saved-heading {
+  margin: 22px 0 8px;
+  font-size: 1.25rem;
+}
+.rss-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+.rss-heading { min-width: 0; }
+.detail.rss-view h1 {
+  font-size: clamp(1.625rem, 5vw, 2.25rem);
+  letter-spacing: normal;
+  line-height: 1.25;
+}
+.rss-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-block: 10px;
+}
+.rss-copy, .rss-view .site-link {
+  min-height: 44px;
+  padding-inline: 10px;
+  font-size: 1rem;
+}
+.rss-copy {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.rss-copy-status, .rss-copy-fallback {
+  color: var(--ink);
+  line-height: 1.5;
+  font-size: 1rem;
+}
+.rss-copy-fallback { display: grid; gap: 4px; }
+.rss-copy-fallback input {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.rss-articles-heading {
+  margin: 22px 0 10px;
+  font-size: 1.375rem;
+}
+.rss-articles article { padding: 9px 0 15px; }
+.rss-articles h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.rss-article-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding-block: 4px;
+  text-underline-offset: .14em;
+}
+.rss-article-link svg { width: 16px; height: 16px; }
+.rss-articles .rss-meta { margin: 2px 0 0; }
+.rss-summary {
+  margin: 6px 0 0;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+[data-theme="eink"] .rss-copy, [data-theme="eink"] .rss-copy-fallback input {
+  border-color: var(--ink);
+  border-radius: 4px;
+}
+[data-theme="eink"] :is(.rss-meta, .rss-view .site-link) { color: var(--ink); }

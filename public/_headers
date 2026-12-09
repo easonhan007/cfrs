@@ -4,6 +4,9 @@
 /episodes/*
   Cache-Control: public, max-age=300, must-revalidate
 
+/rss/*
+  Cache-Control: public, max-age=300, must-revalidate
+
 /catalog.json
   Cache-Control: public, max-age=300, must-revalidate
 

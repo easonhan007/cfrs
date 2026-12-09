@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f7f4ed" />
-    <meta name="description" content="收听中英文播客和网络电台，发现喜剧、知识、古典、爵士和流行音乐。" />
+    <meta name="description" content="收听中英文播客和网络电台，阅读科技、新闻、数码与 AI RSS 订阅。" />
     <link rel="icon" href="/favicon.png?v=cfrs" type="image/png" />
-    <title>CFRS · 播客与电台</title>
+    <title>CFRS · 播客、电台与 RSS</title>
     <script>
       try {
         if (localStorage.getItem('cfrs-theme') === 'eink') {
@@ -17,7 +17,7 @@
     </script>
   </head>
   <body>
-    <a class="skip" href="#main">跳到节目列表</a>
+    <a class="skip" href="#main">跳到主要内容</a>
     <header class="header">
       <div class="shell masthead">
         <button class="brand" aria-label="CFRS 首页" data-action="home">
@@ -31,9 +31,10 @@
       </div>
     </header>
     <main class="shell" id="main" tabindex="-1">
-      <nav class="tabs" aria-label="收听类型">
+      <nav class="tabs" aria-label="内容栏目">
         <button data-action="tab" data-value="podcast" aria-pressed="true">播客</button>
         <button data-action="tab" data-value="radio" aria-pressed="false">电台</button>
+        <button data-action="tab" data-value="rss" aria-pressed="false">RSS</button>
       </nav>
       <div id="view"><p class="loading" role="status">正在加载节目清单…</p></div>
     </main>

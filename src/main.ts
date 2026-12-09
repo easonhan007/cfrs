@@ -1,20 +1,27 @@
 import './style.css';
 import './eink.css';
+import './rss.css';
+import { fetchJson } from './data';
 import { icon } from './icons';
+import { escape, websiteLink } from './markup';
 import { Player } from './player';
-import { genres, httpsUrl } from './types';
+import {
+  copyRssUrl, loadRssArticles, renderRssArticles, renderRssDetail, renderRssFeeds,
+  rssCategories, rssFavoritePrefix, rssFeeds,
+} from './rss';
+import type { RssFeed } from './rss';
+import { genres } from './types';
 import type { Episode, Kind, Show, Track } from './types';
+
+type Tab = Kind | 'rss';
+type Detail = { kind: 'podcast' | 'rss'; id: string };
 
 const view = document.querySelector<HTMLElement>('#view')!;
 const playerBar = document.querySelector<HTMLElement>('#player')!;
-const listRegion = document.querySelector<HTMLElement>('#main')!;
 const themeButton = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
 const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!;
 const catalog = new Map<string, Show>();
 const episodesCache = new Map<string, Episode[]>();
-const escape = (text: string) => text.replace(/[&<>"']/g, (character) => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-})[character]!);
 
 function readFavorites(): Set<string> {
   try {
@@ -27,9 +34,9 @@ function readFavorites(): Set<string> {
 }
 
 const favorites = readFavorites();
-const state = { kind: 'podcast' as Kind, language: '', genre: '', query: '', saved: false, show: '' };
+const state = { kind: 'podcast' as Tab, language: '', genre: '', query: '', saved: false, detail: undefined as Detail | undefined };
 let browseScroll = 0;
-let catalogLoaded = false;
+let catalogStatus: 'loading' | 'ready' | 'error' = 'loading';
 let requestId = 0;
 let currentDetail: Episode[] | undefined;
 const player = new Player(document.querySelector<HTMLElement>('#audio-host')!, (structural) => {
@@ -69,17 +76,15 @@ function artwork(show: Show, size = ''): string {
     (codes[show.genre] ?? '♫') + '</i><b>' + escape(shortName || show.name.slice(0, 2)) + '</b></span>';
 }
 
-function websiteLink(url: string, title: string, className = ''): string {
-  const safe = httpsUrl(url);
-  return safe ? '<a class="' + className + '" href="' + escape(safe) +
-    '" target="_blank" rel="noopener noreferrer">' + escape(title) + ' ' + icon('external') + '</a>' : '';
+function favoriteButton(id: string, name: string): string {
+  const isSaved = favorites.has(id);
+  return '<button class="favorite icon-button" data-action="favorite" data-id="' + escape(id) +
+    '" aria-label="' + escape((isSaved ? '取消收藏 ' : '收藏 ') + name) +
+    '" aria-pressed="' + isSaved + '">' + icon('heart') + '</button>';
 }
 
-function favoriteButton(show: Show): string {
-  const isSaved = favorites.has(show.id);
-  return '<button class="favorite icon-button" data-action="favorite" data-id="' + show.id +
-    '" aria-label="' + escape((isSaved ? '取消收藏 ' : '收藏 ') + show.name) +
-    '" aria-pressed="' + isSaved + '">' + icon('heart') + '</button>';
+function rssFavoriteButton(feed: RssFeed): string {
+  return favoriteButton(rssFavoritePrefix + feed.id, feed.name);
 }
 
 function syncUi() {
@@ -108,66 +113,105 @@ function feature(): string {
 }
 
 function chips(): string {
-  return [['', '全部'], ...Object.entries(genres[state.kind])].map(([key, name]) =>
+  const categories = state.kind === 'rss' ? rssCategories : genres[state.kind];
+  return [['', '全部'], ...Object.entries(categories)].map(([key, name]) =>
     '<button class="chip" data-action="genre" data-value="' + key + '" aria-pressed="' +
     (state.genre === key) + '">' + name + '</button>',
   ).join('');
 }
 
+function catalogStatusMarkup(): string {
+  return catalogStatus === 'error'
+    ? '<p class="empty" role="status">节目清单暂时无法加载。 ' +
+      '<button class="text-action" data-action="catalog-retry">重试</button></p>'
+    : '<p class="loading" role="status">正在加载节目清单…</p>';
+}
+
 function renderBrowse() {
   currentDetail = undefined;
   syncUi();
-  if (!catalogLoaded) return;
-  const heading = state.saved ? '我的收藏' : state.kind === 'podcast' ? '发现播客' : '发现电台';
-  view.innerHTML = (!state.saved ? feature() : '') +
-    '<section class="catalog" aria-labelledby="catalog-title"><div class="catalog-intro"><h2 id="catalog-title">' +
-    heading + '</h2><span id="result-count" aria-live="polite"></span></div><div class="toolbar">' +
-    '<label class="search">' + icon('search') + '<input id="search" type="search" placeholder="搜索节目名称" ' +
-    'aria-label="搜索节目名称" value="' + escape(state.query) + '" autocomplete="off"></label>' +
-    '<label class="language"><span class="sr-only">节目语言</span><select id="language">' +
+  const rss = state.kind === 'rss' && !state.saved;
+  if (!rss && !state.saved && catalogStatus !== 'ready') {
+    view.innerHTML = catalogStatusMarkup();
+    return;
+  }
+  const heading = state.saved ? '我的收藏' : rss ? 'RSS 订阅' : state.kind === 'podcast' ? '发现播客' : '发现电台';
+  const titleTag = rss ? 'h1' : 'h2';
+  const searchLabel = state.saved ? '搜索收藏名称' : rss ? '搜索订阅源' : '搜索节目名称';
+  view.innerHTML = (!state.saved && !rss ? feature() : '') +
+    '<section class="catalog' + (rss ? ' rss-view' : '') + '" aria-labelledby="catalog-title">' +
+    '<div class="catalog-intro"><' + titleTag + ' id="catalog-title">' + heading + '</' + titleTag +
+    '><span id="result-count" aria-live="polite"></span></div><div class="toolbar">' +
+    '<label class="search">' + icon('search') + '<input id="search" type="search" placeholder="' + searchLabel +
+    '" aria-label="' + searchLabel + '" value="' + escape(state.query) + '" autocomplete="off"></label>' +
+    '<label class="language"><span class="sr-only">内容语言</span><select id="language">' +
     [['', '全部语言'], ['zh', '中文'], ['en', '英文']].map(([value, display]) =>
       '<option value="' + value + '"' + (state.language === value ? ' selected' : '') + '>' + display + '</option>',
     ).join('') + '</select></label></div>' +
-    (state.saved ? '' : '<div class="genres" aria-label="节目分类">' + chips() + '</div>') +
+    (state.saved ? '' : '<div class="genres" role="group" aria-label="' + (rss ? '订阅分类' : '节目分类') + '">' + chips() + '</div>') +
     '<div id="results"></div></section>';
   renderResults();
 }
 
 function renderResults() {
-  const entries = [...catalog.values()].filter((show) => {
-    if (state.saved ? !favorites.has(show.id) : show.kind !== state.kind) return false;
-    if (state.language && show.language !== state.language) return false;
-    if (!state.saved && state.genre && show.genre !== state.genre) return false;
-    return show.name.toLocaleLowerCase().includes(state.query.trim().toLocaleLowerCase());
-  });
-  document.querySelector('#result-count')!.textContent = entries.length + ' 个节目';
-  document.querySelector('#results')!.innerHTML = entries.length
-    ? '<ul class="show-list">' + entries.map((show) => {
-      const action = show.kind === 'podcast' ? 'details' : 'radio';
-      return '<li class="show-row"><button class="show-main" data-action="' + action + '" data-id="' + show.id +
-        '">' + artwork(show) + '<span class="show-text"><strong dir="auto">' + escape(show.name) +
-        '</strong><span class="meta">' + label(show) + ' <i></i> ' +
-        (show.language === 'zh' ? '中文' : '英文') +
-        '</span></span><span class="row-arrow">' + icon(show.kind === 'radio' ? 'play' : 'arrow') +
-        '</span></button>' + favoriteButton(show) + '</li>';
-    }).join('') + '</ul>'
-    : '<p class="empty">' + (state.saved && !favorites.size ? '收藏的播客和电台会出现在这里。' : '没有找到符合条件的节目。') + '</p>';
+  const count = view.querySelector('#result-count');
+  const results = view.querySelector('#results');
+  if (!count || !results) return;
+  const query = state.query.trim().toLocaleLowerCase();
+  const matchesFilters = (entry: { language: string; name: string }, category: string) =>
+    (!state.language || entry.language === state.language) &&
+    (state.saved || !state.genre || category === state.genre) && entry.name.toLocaleLowerCase().includes(query);
+  const rss = state.kind === 'rss' && !state.saved;
+  const feeds = rss || state.saved ? [...rssFeeds.values()].filter((feed) =>
+    (!state.saved || favorites.has(rssFavoritePrefix + feed.id)) && matchesFilters(feed, feed.category),
+  ) : [];
+  const shows = rss ? [] : [...catalog.values()].filter((show) =>
+    (state.saved ? favorites.has(show.id) : show.kind === state.kind) && matchesFilters(show, show.genre),
+  );
+  const total = feeds.length + shows.length;
+  count.textContent = total + (rss ? ' 个订阅源' : state.saved ? ' 项收藏' : ' 个节目');
+  let markup = '';
+  if (feeds.length) {
+    markup += (state.saved ? '<h3 class="saved-heading">RSS 订阅</h3>' : '') + renderRssFeeds(feeds, rssFavoriteButton);
+  }
+  if (shows.length) {
+    markup += (state.saved ? '<h3 class="saved-heading">播客与电台</h3>' : '') + renderShowList(shows);
+  }
+  if (state.saved && catalogStatus !== 'ready') markup += catalogStatusMarkup();
+  if (!markup) {
+    const message = state.saved && !favorites.size ? '收藏的播客、电台和 RSS 订阅会出现在这里。'
+      : '没有找到符合条件的' + (rss ? '订阅源' : state.saved ? '收藏' : '节目') + '。';
+    markup = '<p class="empty">' + message + '</p>';
+  }
+  results.innerHTML = markup;
 }
 
-function updateFavorite(show: Show, button: HTMLButtonElement) {
-  if (favorites.has(show.id)) favorites.delete(show.id);
-  else favorites.add(show.id);
+function renderShowList(shows: Show[]): string {
+  return '<ul class="show-list">' + shows.map((show) => {
+    const action = show.kind === 'podcast' ? 'details' : 'radio';
+    return '<li class="show-row"><button class="show-main" data-action="' + action + '" data-id="' + show.id +
+      '">' + artwork(show) + '<span class="show-text"><strong dir="auto">' + escape(show.name) +
+      '</strong><span class="meta">' + label(show) + ' <i></i> ' +
+      (show.language === 'zh' ? '中文' : '英文') +
+      '</span></span><span class="row-arrow">' + icon(show.kind === 'radio' ? 'play' : 'arrow') +
+      '</span></button>' + favoriteButton(show.id, show.name) + '</li>';
+  }).join('') + '</ul>';
+}
+
+function updateFavorite(id: string, name: string, button: HTMLButtonElement) {
+  if (favorites.has(id)) favorites.delete(id);
+  else favorites.add(id);
   try {
     localStorage.setItem('earwave-favorites', JSON.stringify([...favorites]));
   } catch {
     // In the current session the favorite still works.
   }
   syncUi();
-  if (state.saved && !state.show) renderResults();
+  if (state.saved && !state.detail) renderResults();
   else {
-    const isSaved = favorites.has(show.id);
+    const isSaved = favorites.has(id);
     button.setAttribute('aria-pressed', String(isSaved));
-    button.setAttribute('aria-label', (isSaved ? '取消收藏 ' : '收藏 ') + show.name);
+    button.setAttribute('aria-label', (isSaved ? '取消收藏 ' : '收藏 ') + name);
   }
 }
 
@@ -186,7 +230,7 @@ function renderDetail(show: Show, status: string, retry = false) {
     icon('back') + ' 返回列表</button><div class="detail-hero">' + artwork(show, 'cover-large') +
     '<div><div class="meta">' + label(show) + ' <i></i> ' + (show.language === 'zh' ? '中文' : '英文') +
     '</div><h1 id="detail-title" tabindex="-1">' + escape(show.name) + '</h1>' +
-    websiteLink(show.website, '节目官网', 'site-link') + '</div>' + favoriteButton(show) +
+    websiteLink(show.website, '节目官网', 'site-link') + '</div>' + favoriteButton(show.id, show.name) +
     '</div><div class="catalog-intro"><h2>最近单集</h2>' +
     (currentDetail ? '<span>' + currentDetail.length + ' 集</span>' : '') + '</div><div id="episodes">' +
     (status ? '<div class="empty" role="status">' + status + (retry
@@ -211,20 +255,18 @@ function renderEpisodes(show: Show): string {
 }
 
 async function openDetail(show: Show, moveFocus = true) {
-  if (!state.show) browseScroll = window.scrollY;
-  state.show = show.id;
+  if (!state.detail) browseScroll = window.scrollY;
+  state.detail = { kind: 'podcast', id: show.id };
   const id = ++requestId;
   currentDetail = episodesCache.get(show.id);
   renderDetail(show, currentDetail ? '' : '正在加载节目单…');
   if (moveFocus) {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
     document.querySelector<HTMLElement>('#detail-title')?.focus({ preventScroll: true });
   }
   if (currentDetail) return;
   try {
-    const response = await fetch('/episodes/' + show.id + '.json', { signal: AbortSignal.timeout(8000) });
-    if (!response.ok) throw new Error('节目单不可用');
-    const data: unknown = await response.json();
+    const data = await fetchJson('/episodes/' + show.id + '.json');
     if (!Array.isArray(data) || !data.length) throw new Error('节目单为空');
     const episodes = data.slice(0, 20) as Episode[];
     episodesCache.set(show.id, episodes);
@@ -233,6 +275,37 @@ async function openDetail(show: Show, moveFocus = true) {
     renderDetail(show, '');
   } catch {
     if (id === requestId) renderDetail(show, '节目单暂时无法加载。', true);
+  }
+}
+
+async function openRssDetail(feed: RssFeed) {
+  const opening = state.detail?.kind !== 'rss' || state.detail.id !== feed.id;
+  if (opening) {
+    browseScroll = window.scrollY;
+    state.detail = { kind: 'rss', id: feed.id };
+    view.innerHTML = renderRssDetail(feed, rssFavoriteButton(feed));
+    window.scrollTo(0, 0);
+    view.querySelector<HTMLElement>('#detail-title')?.focus({ preventScroll: true });
+  }
+
+  const target = view.querySelector<HTMLElement>('#rss-articles')!;
+  const status = view.querySelector<HTMLElement>('#rss-article-status')!;
+  if (!opening) target.focus({ preventScroll: true });
+  const id = ++requestId;
+  target.innerHTML = '';
+  status.className = 'loading';
+  status.textContent = '正在加载文章…';
+  try {
+    const articles = await loadRssArticles(feed);
+    if (id !== requestId) return;
+    status.className = articles.length ? 'sr-only' : 'empty';
+    status.textContent = articles.length ? '已加载 ' + articles.length + ' 篇文章。' : '这个订阅源暂无文章。';
+    if (articles.length) target.innerHTML = renderRssArticles(feed, articles);
+  } catch {
+    if (id !== requestId) return;
+    status.className = 'empty';
+    status.textContent = '文章暂时无法加载。';
+    target.innerHTML = '<button class="text-action" data-action="rss-retry" data-id="' + feed.id + '">重新加载</button>';
   }
 }
 
@@ -284,11 +357,11 @@ function showTrack(show: Show, episode?: Episode): Track {
   };
 }
 
-function switchBrowse(kind: Kind, saved: boolean) {
-  Object.assign(state, { kind, language: '', genre: '', query: '', show: '', saved });
+function switchBrowse(kind: Tab, saved: boolean) {
+  Object.assign(state, { kind, language: '', genre: '', query: '', detail: undefined, saved });
   requestId++;
   renderBrowse();
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  window.scrollTo(0, 0);
 }
 
 document.addEventListener('click', (event) => {
@@ -298,21 +371,33 @@ document.addEventListener('click', (event) => {
   const show = id ? catalog.get(id) : undefined;
   if (action === 'home') switchBrowse('podcast', false);
   if (action === 'saved') switchBrowse(state.kind, !state.saved);
-  if (action === 'tab' && (value === 'podcast' || value === 'radio')) switchBrowse(value, false);
+  if (action === 'tab' && (value === 'podcast' || value === 'radio' || value === 'rss')) switchBrowse(value, false);
   if (action === 'genre' && value !== undefined) {
     state.genre = value;
     view.querySelectorAll('.chip').forEach((chip) => chip.setAttribute('aria-pressed', String(chip === button)));
     renderResults();
   }
-  if (action === 'favorite' && show) updateFavorite(show, button);
-  if (action === 'details' && show) void openDetail(show, !state.show);
-  if (action === 'back') {
-    const prev = state.show;
-    state.show = '';
+  if (action === 'favorite' && id) {
+    const entry = id.startsWith(rssFavoritePrefix) ? rssFeeds.get(id.slice(rssFavoritePrefix.length)) : show;
+    if (entry) updateFavorite(id, entry.name, button);
+  }
+  if (action === 'details' && show) void openDetail(show, !state.detail);
+  if (id && (action === 'rss-open' || action === 'rss-retry' || action === 'rss-copy')) {
+    const feed = rssFeeds.get(id);
+    if (feed) {
+      if (action === 'rss-copy') void copyRssUrl(feed, view);
+      else void openRssDetail(feed);
+    }
+  }
+  if (action === 'back' && state.detail) {
+    const { kind, id: previous } = state.detail;
+    const openAction = kind === 'rss' ? 'rss-open' : 'details';
+    state.detail = undefined;
     requestId++;
     renderBrowse();
-    window.scrollTo({ top: browseScroll, behavior: 'instant' });
-    view.querySelector<HTMLElement>('.show-main[data-id="' + prev + '"]')?.focus({ preventScroll: true });
+    window.scrollTo(0, browseScroll);
+    view.querySelector<HTMLElement>('[data-action="' + openAction + '"][data-id="' + previous + '"]')
+      ?.focus({ preventScroll: true });
   }
   if (action === 'radio' && show) {
     if (player.track?.key === show.id) player.resume();
@@ -358,25 +443,30 @@ playerBar.addEventListener('input', (event) => {
   }
 });
 
-async function initialize() {
+function updateCatalogView() {
   syncUi();
-  view.innerHTML = '<p class="loading" role="status">正在加载节目清单…</p>';
+  if (state.detail) return;
+  if (state.saved && view.querySelector('#results')) renderResults();
+  else if (state.saved || state.kind !== 'rss') renderBrowse();
+}
+
+async function initialize() {
+  catalogStatus = 'loading';
+  updateCatalogView();
   try {
-    const response = await fetch('/catalog.json', { signal: AbortSignal.timeout(8000) });
-    if (!response.ok) throw new Error('节目清单不可用');
-    const shows: Show[] = await response.json();
+    const shows = await fetchJson('/catalog.json') as Show[];
     if (!Array.isArray(shows) || !shows.length) throw new Error('节目清单为空');
     catalog.clear();
     for (const show of shows) catalog.set(show.id, show);
     for (const id of favorites) {
-      if (!catalog.has(id)) favorites.delete(id);
+      const known = id.startsWith(rssFavoritePrefix) ? rssFeeds.has(id.slice(rssFavoritePrefix.length)) : catalog.has(id);
+      if (!known) favorites.delete(id);
     }
-    catalogLoaded = true;
-    renderBrowse();
+    catalogStatus = 'ready';
   } catch {
-    view.innerHTML = '<p class="empty" role="status">节目清单暂时无法加载。 ' +
-      '<button class="text-action" data-action="catalog-retry">重试</button></p>';
+    catalogStatus = 'error';
   }
+  updateCatalogView();
 }
 
 void initialize();
